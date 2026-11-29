@@ -1550,6 +1550,12 @@ function update(){
   if(niSt==='nq' && !nqThr) N('מדרגה פטורה (עד '+money(nqFloorM)+' לחודש)', Math.min(niBase, nqFloorM*12), 'sub');
   N('מדרגה מופחתת (עד '+money(num('niStep'))+' לחודש)', selfNi.low, 'sub');
   N('מדרגה מלאה (עד תקרת '+money(num('niCeil'))+' לחודש)', selfNi.high, 'sub');
+  {
+    const shown = selfNi.low + selfNi.high +
+      ((niSt==='nq' && !nqThr) ? Math.min(niBase, nqFloorM*12) : 0);
+    const over = Math.max(0, niBase - shown);
+    if(over > 1) N('מעל התקרה — אינו מחויב'+(salary ? ' (המשכורת מיצתה את התקרה)' : ''), over, 'sub');
+  }
   N('דמי ביטוח לאומי', selfNi.total);
   N(heFixed>0 ? 'דמי ביטוח בריאות (מנוכים מהקצבה, '+money(num('heFixedPen'))+' לחודש)' : 'דמי ביטוח בריאות', selfHe.total);
   if(salary) N('ניכוי מהמשכורת — חלק העובד', empNi.total, 'sub');
@@ -1692,9 +1698,16 @@ function update(){
      : ' — תשלום לענף נפגעי עבודה בלבד ('+niLowR+'%/'+niHighR+'%), ודמי הבריאות מנוכים מהקצבה בסכום קבוע.')+
     '<br>לפי ס׳ 345 לחוק הביטוח הלאומי, ההכנסה נקבעת לפי השומה לפני כל פטור, ניכוי וזיכוי, ולאחר הפחתת '+
     num('niDedRate')+'% מדמי הביטוח הלאומי (ללא רכיב הבריאות) ושל החלק המוכר מההפרשה לקופת גמל. '+
-    'כאן: '+num('niDedRate')+'% מ־'+money(selfNi.total)+' = '+money(niDeductible)+
+    'כאן: '+num('niDedRate')+'% מ־'+money(selfNi.total)+' = '+money(selfNi.total*niDedR)+
     ((khDeduction||pensDeduction) ? ', בתוספת הפחתת ההפקדות מבסיס החיוב' : '')+'.'+
-    (salary?' המשכורת ממצה תחילה את המדרגה המופחתת.':'')+
+    (usedPaid ? ' הניכוי במס הכנסה לפי ס׳ 47א נגזר מהסכום ששולם בפועל ולא מהחבות: '+
+      num('niDedRate')+'% מ־'+money(paidNiOnly)+' = '+money(niDeductible)+'.' : '')+
+    (salary ? '<br><b>שכיר ועצמאי יחד:</b> המשכורת ('+money(salary)+', '+money(salary/12)+' לחודש) '+
+      'ממצה תחילה את המדרגה המופחתת, ולכן ההכנסה מהעסק מחויבת במלואה בשיעור המלא ('+niHighR+'% ו־'+heHighR+'%) '+
+      'ורק עד יתרת התקרה. מתוך בסיס של '+money(niBase)+' מחויבים '+money(selfNi.low+selfNi.high)+
+      (Math.max(0, niBase-selfNi.low-selfNi.high) > 1
+        ? '; '+money(niBase-selfNi.low-selfNi.high)+' מעל התקרה השנתית ('+money(num('niCeil')*12)+') ואינם נושאים דמי ביטוח.'
+        : '.') : '')+
     (otherPersonal>0 ? '<br>מענקים והכנסות אחרות ('+money(otherPersonal)+'): '+
       ($('otherNi').value==='1'
         ? 'נכללים בבסיס דמי הביטוח כהכנסה מעסק או ממשלח יד.'
@@ -2025,7 +2038,7 @@ function okToOverwrite(name, where){
   return confirm('כבר קיים תכנון בשם "'+name+'". לדרוס אותו?');
 }
 
-const BUILD = 'v41';
+const BUILD = 'v42';
 $('buildTag').textContent = ' · ' + BUILD + ' · ' + (API_BASE ? 'פנימי' : 'ציבורי');
 
 /* שמירה מקומית — קיימת בשתי הגרסאות */
