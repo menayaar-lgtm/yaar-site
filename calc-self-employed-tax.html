@@ -297,7 +297,7 @@ table.det tr.total td{font-weight:700;border-top:1.5px solid var(--forest)}
       <div class="led hl"><span id="oBalTaxLbl">יתרת מס לתשלום</span><b id="oBalTax">—</b></div>
 
       <div class="sec">ביטוח לאומי ובריאות<span class="r" id="niStatusLbl"></span></div>
-      <div class="led mut"><span>בסיס לחיוב</span><b id="oNiBase">—</b></div>
+      <div class="led mut"><span>בסיס לחיוב<small style="font-weight:400;color:var(--muted);font-size:11.5px" id="oNiCeilNote"></small></span><b id="oNiBase">—</b></div>
       <div class="led"><span>דמי ביטוח לאומי</span><b id="oNi">—</b></div>
       <div class="led"><span>דמי ביטוח בריאות</span><b id="oHe">—</b></div>
       <div class="led tot"><span>סה״כ חבות לשנה<small style="font-weight:400;color:var(--muted);font-size:11.5px" id="oNiMonthly"></small></span><b id="oNiDue">—</b></div>
@@ -1490,6 +1490,27 @@ function update(){
         ' <a href="#" data-open="dNiDef">להזנת שעות וסימון ←</a></div>');
     }
   }
+  /* --- תקרת הביטוח הלאומי --- */
+  {
+    const charged = selfNi.low + selfNi.high;
+    const over = Math.max(0, niBase - charged -
+      ((niSt==='nq' && !nqThr) ? Math.min(niBase, nqFloorM*12) : 0));
+    const ceilY = num('niCeil')*12;
+    txt('oNiCeilNote', over > 1 ? ' · ' + money(over) + ' מעל התקרה' : '');
+    if(over > 1){
+      const rate = (niHighR + heHighR)/100;
+      f.push('<div class="flag"><b>נחצתה תקרת הביטוח הלאומי — '+money(ceilY)+' לשנה ('+money(num('niCeil'))+' לחודש)</b>'+
+        (salary > 0
+          ? 'המשכורת ('+money(salary)+') ממצה את המדרגה המופחתת ואת רוב התקרה. '
+          : '')+
+        'מתוך בסיס של '+money(niBase)+' חויבו '+money(charged)+' בלבד, ו־<b>'+money(over)+'</b> '+
+        'אינם נושאים דמי ביטוח. אילו היו מחויבים, התוספת הייתה כ־'+money(over*rate)+' לשנה.'+
+        (salary > 0
+          ? ' לכן הגדלת הרווח מהעסק מכאן ואילך מוסיפה מס הכנסה בלבד, בלי ביטוח לאומי.'
+          : ' הכנסה נוספת מכאן ואילך אינה מגדילה את דמי הביטוח.')+
+        '</div>');
+    }
+  }
   const tips=[]; let saveTot = 0;
   if(profit>0 && mandShort>0) tips.push('<b>פנסיה חובה: חסרים '+money(mandShort)+' לעמידה בחוק פנסיה חובה לעצמאים.</b>');
   if(profit>0 && pOpt.amount>pens){
@@ -2038,7 +2059,7 @@ function okToOverwrite(name, where){
   return confirm('כבר קיים תכנון בשם "'+name+'". לדרוס אותו?');
 }
 
-const BUILD = 'v42';
+const BUILD = 'v43';
 $('buildTag').textContent = ' · ' + BUILD + ' · ' + (API_BASE ? 'פנימי' : 'ציבורי');
 
 /* שמירה מקומית — קיימת בשתי הגרסאות */
