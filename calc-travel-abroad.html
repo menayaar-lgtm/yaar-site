@@ -60,6 +60,7 @@ nav.main a:hover,nav.main a.on{color:var(--brand)}
 label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
 label .req{color:var(--err)}
 .hint{font-size:12.5px;color:var(--muted);margin-top:3px}
+.hint.bad{color:var(--err);font-weight:600}
 input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcfb;color:var(--ink)}
 textarea{resize:vertical;min-height:72px}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px;background:#fff}
@@ -83,7 +84,15 @@ input.miss,textarea.miss{border-color:var(--err);background:#fff6f5}
 .datef .sl{color:var(--muted)}
 .datef .calbtn{margin-inline-start:auto;border:0;background:none;cursor:pointer;padding:6px;color:var(--brand);display:grid;place-items:center;min-height:40px}
 .datef .calbtn svg{width:18px;height:18px;fill:currentColor}
-.datef .picker{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.cal{position:absolute;top:calc(100% + 6px);right:0;z-index:20;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,51,38,.18);padding:10px;width:288px;max-width:calc(100vw - 40px);direction:rtl}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-weight:700;color:var(--brand)}
+.cal-h button{width:38px;height:38px;border:0;background:var(--bg);border-radius:8px;cursor:pointer;font-size:18px;color:var(--ink)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal-g span{font-size:12px;color:var(--muted);padding:4px 0}
+.cal-g button{height:36px;border:0;background:none;border-radius:8px;cursor:pointer;font:inherit;font-size:14px;color:var(--ink);padding:0}
+.cal-g button:hover{background:var(--brand-soft)}
+.cal-g button.sel{background:var(--brand);color:#fff}
+.cal-g button.tod{box-shadow:inset 0 0 0 1px var(--brand)}
 .note{background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--brand-dark)}
 .warn{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:13.5px;margin-top:10px}
 .errbox{background:#fdecea;color:var(--err);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
@@ -117,8 +126,9 @@ input.miss,textarea.miss{border-color:var(--err);background:#fff6f5}
 
 /* הצהרה וחתימה */
 .decl{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.7}
-.decl ol{margin:6px 0 0;padding-inline-start:20px}
-.decl li{margin-bottom:4px}
+.decl ol{list-style:none;margin:6px 0 0;padding:0}
+.decl li{margin-bottom:4px;display:flex;gap:8px}
+.decl li>i{font-style:normal;flex:none;min-width:14px}
 .check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;font-weight:600;cursor:pointer}
 .check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--brand)}
 .sigwrap{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;touch-action:none}
@@ -253,7 +263,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 
   <section class="card" aria-labelledby="form-h">
     <h2 id="form-h">פרטי הנסיעה</h2>
-    <p class="hint" style="margin:0 0 6px">טיסה — בשקלים; לינה, שהייה ורכב — במטבע ששילמתם; כנס — בדולר ארה"ב. ימים ולילות — <b>עסקיים בלבד</b>; ימי חופשה שצירפתם לנסיעה אינם מוכרים.</p>
+    <p class="hint" style="margin:0 0 6px">טיסה, לינה, שהייה ורכב — במטבע ששילמתם; כנס — בדולר ארה"ב. ימים ולילות — <b>עסקיים בלבד</b>; ימי חופשה שצירפתם לנסיעה אינם מוכרים.</p>
 
     <div class="sec first">
       <h3><span class="n">1</span>פרטי המדווח ומטרת הנסיעה</h3>
@@ -298,23 +308,23 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
       <div class="fx-grid">
         <div class="field">
           <label for="rate">שער הדולר (₪)</label>
-          <input id="rate" type="number" inputmode="decimal" step="0.001" min="0" value="3.106">
+          <input id="rate" type="number" inputmode="decimal" step="0.001" min="0" placeholder="מתעדכן לפי תאריך">
         </div>
         <div class="field hidden" data-fx="EUR">
           <label for="rateEUR">שער האירו (₪)</label>
-          <input id="rateEUR" type="number" inputmode="decimal" step="0.001" min="0" value="3.4822">
+          <input id="rateEUR" type="number" inputmode="decimal" step="0.001" min="0" placeholder="מתעדכן לפי תאריך">
         </div>
         <div class="field hidden" data-fx="GBP">
           <label for="rateGBP">שער הליש"ט (₪)</label>
-          <input id="rateGBP" type="number" inputmode="decimal" step="0.001" min="0" value="4.1444">
+          <input id="rateGBP" type="number" inputmode="decimal" step="0.001" min="0" placeholder="מתעדכן לפי תאריך">
         </div>
         <div class="field hidden" data-fx="CHF">
           <label for="rateCHF">שער הפרנק השווייצרי (₪)</label>
-          <input id="rateCHF" type="number" inputmode="decimal" step="0.001" min="0" value="3.7675">
+          <input id="rateCHF" type="number" inputmode="decimal" step="0.001" min="0" placeholder="מתעדכן לפי תאריך">
         </div>
       </div>
       <div class="fx-status" id="fxStatus" aria-live="polite">השערים מתעדכנים אוטומטית לפי השער היציג של בנק ישראל ביום הטיסה — הזינו תאריך יציאה בסעיף 3.</div>
-      <div class="hint">אפשר לתקן שער ידנית. שער של מטבע נוסף מופיע כאן כשבוחרים אותו בלינה, בשהייה או ברכב.</div>
+      <div class="hint">אפשר לתקן שער ידנית. שער של מטבע נוסף מופיע כאן כשבוחרים אותו בטיסה, בלינה, בשהייה או ברכב.</div>
     </div>
 
     <div class="sec">
@@ -349,9 +359,12 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
       <h3><span class="n">4</span>טיסה</h3>
       <div class="row">
         <div class="field">
-          <label for="flight">עלות כרטיסי הטיסה (₪)</label>
-          <input id="flight" type="number" inputmode="decimal" min="0" placeholder="0">
-          <div class="hint" id="flightHint">בשקלים, כפי ששולם — כולל מיסי נמל ומזוודות</div>
+          <label for="flight">עלות כרטיסי הטיסה</label>
+          <div class="money">
+            <input id="flight" type="number" inputmode="decimal" min="0" placeholder="0">
+            <select id="flightCur" class="cur" aria-label="מטבע הטיסה"></select>
+          </div>
+          <div class="hint" id="flightHint">כפי ששולם — כולל מיסי נמל ומזוודות</div>
         </div>
         <div class="field">
           <label for="cls">מחלקה</label>
@@ -359,15 +372,15 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
         </div>
       </div>
       <div class="field hidden" id="busWrap">
-        <label for="busPrice">מחיר כרטיס במחלקת עסקים באותה טיסה (₪)</label>
+        <label for="busPrice">מחיר כרטיס במחלקת עסקים באותה טיסה (<span id="busCur">₪</span>)</label>
         <input id="busPrice" type="number" inputmode="decimal" min="0" placeholder="0">
         <div class="hint">במחלקה ראשונה מוכר עד מחיר כרטיס במחלקת עסקים</div>
       </div>
       <div class="field">
         <label for="flightAlloc">נסיעה משולבת עם ימים פרטיים</label>
         <select id="flightAlloc">
-          <option value="prop" selected>ייחוס הטיסה לפי היחס בין הימים העסקיים לכלל ימי הנסיעה (שמרני)</option>
-          <option value="full">הכרה מלאה בטיסה (הנסיעה בעיקרה עסקית)</option>
+          <option value="full" selected>הכרה מלאה בטיסה (הנסיעה בעיקרה עסקית)</option>
+          <option value="prop">ייחוס הטיסה לפי היחס בין הימים העסקיים לכלל ימי הנסיעה (שמרני)</option>
         </select>
         <div class="hint" id="allocHint">חל רק כשיש ימים פרטיים בסעיף 3</div>
       </div>
@@ -399,7 +412,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
         <div class="field">
           <label for="daysNoLodge">ימים עסקיים ללא הוצאות לינה</label>
           <input id="daysNoLodge" type="number" inputmode="numeric" min="0" step="1" value="0">
-          <div class="hint">למשל לינה אצל מכרים — תקרה גבוהה יותר ליום</div>
+          <div class="hint" id="noLodgeHint">למשל לינה אצל מכרים — תקרה גבוהה יותר ליום</div>
         </div>
         <div class="field">
           <label for="stayActual">הוצאות שהייה בפועל — רשות</label>
@@ -480,7 +493,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
     </table>
     <div class="kpis" style="margin-top:12px">
       <div class="kpi"><b id="notRec">₪0</b><span>סה"כ לא מוכר (מעל התקרות)</span></div>
-      <div class="kpi save"><b id="saving">$0</b><span>סה"כ מוכר בדולרים</span></div>
+      <div class="kpi save"><b id="saving">₪0</b><span>סה"כ מוכר</span></div>
     </div>
     <div class="note sendnote"><b>מה עושים עם הקובץ?</b> מורידים את קובץ ה-PDF ושולחים אותו להנהלת החשבונות — באותה דרך שבה אתם מעבירים את שאר מסמכי ההוצאה.</div>
     <div class="btns">
@@ -529,7 +542,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 {
 
 /* ===== פרמטרים 2026 (דולר) ===== */
-const P = { first7:365, floor:160, longStay:160, pct:0.75, stayWith:102, stayWithout:171, car:80, boost:1.25 };
+const P = { first7:365, floor:160, cap8:274, longStay:160, pct:0.75, stayWith:102, stayWithout:171, car:80, boost:1.25 };
 const BOOST = ["אוסטרליה","אוסטריה","איטליה","איסלנד","אירלנד","אנגולה","בלגיה","בריטניה","גרמניה","דובאי","דנמרק","הולנד","הונג קונג","טיוואן","יוון","יפן","לוקסמבורג","נורווגיה","ספרד","עומאן","פינלנד","צרפת","קטאר","קוריאה","קמרון","קנדה","שבדיה","שווייץ"];
 
 const $ = id => document.getElementById(id);
@@ -545,6 +558,7 @@ const CUR = [
   { c:"GBP", s:"£", label:"£ ליש\"ט" }, { c:"CHF", s:"CHF", label:"CHF פרנק" }, { c:"ILS", s:"₪", label:"₪ שקל" }
 ];
 ["lodgingCur","carCur","stayCur"].forEach(id => { $(id).innerHTML = CUR.map(x => `<option value="${x.c}">${x.label}</option>`).join(""); });
+$("flightCur").innerHTML = [...CUR.filter(x => x.c === "ILS"), ...CUR.filter(x => x.c !== "ILS")].map(x => `<option value="${x.c}">${x.label}</option>`).join("");
 const rateOf = c => c === "ILS" ? 1 : c === "USD" ? num("rate") : num("rate" + c);
 function toMoney(amountId, curId){
   const a = num(amountId), c = $(curId).value, r = rateOf(c), usdR = num("rate");
@@ -552,7 +566,7 @@ function toMoney(amountId, curId){
   return { a, c, ils, usd: usdR ? ils / usdR : 0, missingRate: a > 0 && !r };
 }
 function syncFxFields(){
-  const used = new Set([$("lodgingCur").value, $("carCur").value, $("stayCur").value]);
+  const used = new Set([$("flightCur").value, $("lodgingCur").value, $("carCur").value, $("stayCur").value]);
   document.querySelectorAll("[data-fx]").forEach(el => el.classList.toggle("hidden", !used.has(el.dataset.fx)));
 }
 const fUsd = v => "$" + Math.round(v).toLocaleString("en-US");
@@ -562,19 +576,25 @@ let last = null;
 /* ===== תאריכים ===== */
 let bizTouched = false;
 $("bizDays").addEventListener("input", () => { bizTouched = $("bizDays").value.trim() !== ""; });
+const touched = { nights: false, carDays: false };
+["nights","carDays"].forEach(id => $(id).addEventListener("input", () => { touched[id] = $(id).value.trim() !== ""; }));
 const fDate = t => { const d = new Date(t); return `${d.getUTCDate()}/${d.getUTCMonth()+1}/${d.getUTCFullYear()}`; };
 const pad = (n, l) => String(n).padStart(l, "0");
 
-function makeDateField(root){
+const HM = ["ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
+let openCal = null;
+document.addEventListener("pointerdown", e => { if (openCal && !openCal.root.contains(e.target)) openCal.close(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && openCal) openCal.close(); });
+function makeDateField(root, fallback){
   const lbl = root.dataset.label;
   root.innerHTML =
     `<input class="seg d2" data-k="d" inputmode="numeric" maxlength="2" placeholder="DD" aria-label="יום" aria-describedby="${lbl}">` +
     `<span class="sl">/</span><input class="seg d2" data-k="m" inputmode="numeric" maxlength="2" placeholder="MM" aria-label="חודש">` +
     `<span class="sl">/</span><input class="seg y4" data-k="y" inputmode="numeric" maxlength="4" placeholder="YYYY" aria-label="שנה">` +
     `<button type="button" class="calbtn" aria-label="בחירה מלוח שנה"><svg viewBox="0 0 24 24"><path d="M7 2h2v2h6V2h2v2h3a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2zm12 8H5v9h14v-9zM7 12h3v3H7v-3z"/></svg></button>` +
-    `<input type="date" class="picker" tabindex="-1" aria-hidden="true">`;
+    "";
   const [d, m, y] = root.querySelectorAll("input.seg");
-  const segs = [d, m, y], picker = root.querySelector(".picker");
+  const segs = [d, m, y];
   const fire = () => calc();
   const expandYear = () => { if (/^\d{1,2}$/.test(y.value)) y.value = String(2000 + +y.value); };
   segs.forEach((el, i) => {
@@ -613,14 +633,37 @@ function makeDateField(root){
       fire();
     });
   });
+  // לוח שנה פנימי (עובד בכל דפדפן, גם כשהדף מוטמע)
+  let cal = null, vy, vm;
+  const close = () => { if (cal){ cal.remove(); cal = null; } if (openCal && openCal.root === root) openCal = null; };
+  function draw(){
+    const first = new Date(Date.UTC(vy, vm, 1)).getUTCDay(), days = new Date(Date.UTC(vy, vm + 1, 0)).getUTCDate();
+    const t = get(), now = new Date(), todayT = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    let g = "";
+    for (let k = 0; k < first; k++) g += "<i></i>";
+    for (let dd = 1; dd <= days; dd++){
+      const tt = Date.UTC(vy, vm, dd);
+      g += `<button type="button" data-d="${dd}" class="${tt === t ? "sel" : ""} ${tt === todayT ? "tod" : ""}">${dd}</button>`;
+    }
+    cal.innerHTML = `<div class="cal-h"><button type="button" data-n="-1" aria-label="חודש קודם">›</button><span>${HM[vm]} ${vy}</span><button type="button" data-n="1" aria-label="חודש הבא">‹</button></div>
+      <div class="cal-g">${["א","ב","ג","ד","ה","ו","ש"].map(x => `<span>${x}</span>`).join("")}${g}</div>`;
+  }
   root.querySelector(".calbtn").addEventListener("click", () => {
-    const t = get(); picker.value = t === null || Number.isNaN(t) ? "" : new Date(t).toISOString().slice(0, 10);
-    try { picker.showPicker(); } catch (e) { d.focus(); }
-  });
-  picker.addEventListener("change", () => {
-    if (!picker.value) return;
-    const [yy, mm, dd] = picker.value.split("-");
-    y.value = yy; m.value = mm; d.value = dd; fire();
+    if (cal){ close(); return; }
+    if (openCal) openCal.close();
+    let t = get(); if (t === null || Number.isNaN(t)) t = fallback ? fallback() : null;
+    const base = t === null || Number.isNaN(t) ? new Date() : new Date(t);
+    vy = t === null || Number.isNaN(t) ? base.getFullYear() : base.getUTCFullYear();
+    vm = t === null || Number.isNaN(t) ? base.getMonth() : base.getUTCMonth();
+    cal = document.createElement("div"); cal.className = "cal"; cal.setAttribute("role", "dialog"); cal.setAttribute("aria-label", "בחירת תאריך");
+    root.appendChild(cal); draw();
+    openCal = { root, close };
+    cal.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.n){ vm += +b.dataset.n; if (vm < 0){ vm = 11; vy--; } if (vm > 11){ vm = 0; vy++; } draw(); return; }
+      d.value = pad(+b.dataset.d, 2); m.value = pad(vm + 1, 2); y.value = String(vy);
+      close(); fire();
+    });
   });
   function get(){
     if (!d.value || !m.value || !y.value) { root.classList.remove("bad"); return null; }
@@ -633,7 +676,7 @@ function makeDateField(root){
   }
   return { get, focus: () => d.focus() };
 }
-const dateDep = makeDateField($("dep")), dateRet = makeDateField($("ret"));
+const dateDep = makeDateField($("dep")), dateRet = makeDateField($("ret"), () => dateDep.get());
 
 /* ===== שערים יציגים ליום הטיסה (בנק ישראל, גיבוי: ECB) ===== */
 const FX_CODES = ["USD","EUR","GBP","CHF"];
@@ -642,10 +685,13 @@ let fxReq = 0, fxDateKey = null;
 const iso = t => new Date(t).toISOString().slice(0, 10);
 function setFxStatus(html, cls){ const el = $("fxStatus"); el.innerHTML = html; el.className = "fx-status " + (cls || ""); }
 async function fetchBOI(start, end){
-  const url = "https://edge.boi.org.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/" +
+  const direct = "https://edge.boi.org.il/FusionEdgeServer/sdmx/v2/data/dataflow/BOI.STATISTICS/EXR/1.0/" +
     FX_CODES.map(c => `RER_${c}_ILS`).join(",") + `?startperiod=${start}&endperiod=${end}&format=csv`;
-  const res = await fetch(url);
-  if (!res.ok) throw new Error("BOI " + res.status);
+  // באתר: דרך פונקציית השרת של Netlify (בנק ישראל חוסם פנייה ישירה מהדפדפן)
+  const urls = /yaar\.biz$/.test(location.hostname) ? [`/.netlify/functions/boi-rates?start=${start}&end=${end}`, direct] : [direct];
+  let res = null;
+  for (const u of urls){ try { const r = await fetch(u); if (r.ok){ res = r; break; } } catch (e) {} }
+  if (!res) throw new Error("BOI unreachable");
   const lines = (await res.text()).trim().split(/\r?\n/);
   const h = lines.shift().split(",");
   const iC = h.indexOf("BASE_CURRENCY"), iT = h.indexOf("TIME_PERIOD"), iV = h.indexOf("OBS_VALUE");
@@ -680,13 +726,14 @@ async function updateRatesForDate(t){
   try { data = await fetchBOI(start, end); }
   catch (e) { try { data = await fetchECB(end); } catch (e2) { data = null; } }
   if (my !== fxReq) return;
-  if (!data){ setFxStatus("לא הצלחנו למשוך את השער אוטומטית. הזינו את השער היציג ליום הטיסה ידנית.", "err"); return; }
+  if (!data){ setFxStatus("לא הצלחנו למשוך את השער אוטומטית. הזינו את השער היציג של בנק ישראל ליום הטיסה ידנית" + (/yaar\.biz$/.test(location.hostname) ? "." : " (באתר יער צפון השער נמשך אוטומטית)."), "err"); return; }
   FX_CODES.forEach(c => { if (data.rates[c]) $(FX_INPUT[c]).value = +data.rates[c].v.toFixed(4); });
   const pubDate = data.rates.USD.date, pubT = Date.UTC(...pubDate.split("-").map((x, i) => i === 1 ? x - 1 : +x));
   let msg = `✓ שער יציג — ${data.src}: דולר <b>${(+data.rates.USD.v).toFixed(3)} ₪</b>`;
   if (future) msg += ` · יום הטיסה עוד לא הגיע — הוצג השער האחרון שפורסם (${fDate(pubT)})`;
   else if (pubDate !== key) msg += ` · ליום ${fDate(t)} לא פורסם שער, הוצג השער מ-${fDate(pubT)}`;
   else msg += ` · ליום ${fDate(t)}`;
+  if (data.src.includes("גיבוי")) msg += ` · <b>שימו לב:</b> זה אינו השער היציג של בנק ישראל — מומלץ לבדוק ולתקן ידנית`;
   setFxStatus(msg, "ok");
   calc();
 }
@@ -707,6 +754,11 @@ function readTrip(warns){
   if (total && biz > total){ warns.push(`הימים העסקיים (${biz}) עולים על משך הנסיעה (${total}) — חושב לפי ${total}.`); biz = total; }
   const priv = total ? total - biz : 0;
   $("privDays").value = priv;
+  // ברירת מחדל: לילות ומספר ימי רכב לפי התאריכים, עד שהמשתמש משנה ידנית
+  if (total){
+    if (!touched.nights) $("nights").value = Math.min(nights, biz);
+    if (!touched.carDays) $("carDays").value = biz;
+  }
   if (total){
     box.classList.remove("hidden");
     box.innerHTML = `<b>${total} ימים בחו"ל</b> · ${nights} לילות · ${biz} ימים עסקיים${priv ? ` · ${priv} ימים פרטיים` : ""}`;
@@ -724,12 +776,23 @@ function calc(){
   const warns = [];
   const trip = readTrip(warns);
 
-  const flightIls = num("flight"), flight = rate ? flightIls / rate : 0, cls = $("cls").value;
-  $("flightHint").textContent = flightIls && rate ? `≈ ${fUsd(flight)} לפי שער ${rate.toFixed(2)} ₪ · כולל מיסי נמל ומזוודות` : "בשקלים, כפי ששולם — כולל מיסי נמל ומזוודות";
+  const fCur = $("flightCur").value, fAmt = num("flight"), cls = $("cls").value;
+  const fRate = rateOf(fCur);
+  const toUsd = a => fCur === "USD" ? a : (rate ? a * fRate / rate : 0);
+  const flight = toUsd(fAmt);
+  syncFxFields();
+  if (fAmt && !fRate) warns.push("חסר שער המרה למטבע הטיסה (סעיף 2).");
+  $("busCur").textContent = CUR.find(x => x.c === fCur).s;
+  $("flightHint").classList.toggle("bad", !!(fAmt && fCur !== "USD" && (!rate || !fRate)));
+  $("flightHint").textContent = fAmt && fCur !== "USD" && (!rate || !fRate)
+    ? "⚠ חסר שער המרה — הזינו תאריך יציאה בסעיף 3 או שער ידני בסעיף 2, ואז הסכום ייכנס לחישוב"
+    : fAmt && rate && fRate
+    ? (fCur === "ILS" ? `≈ ${fUsd(flight)}` : fCur === "USD" ? `≈ ${fIls(fAmt * rate)}` : `≈ ${fIls(fAmt * fRate)} · ${fUsd(flight)}`) + " · כולל מיסי נמל ומזוודות"
+    : "כפי ששולם — כולל מיסי נמל ומזוודות";
   $("busWrap").classList.toggle("hidden", cls !== "first");
   let flightRec = flight, flightNote = "מלוא העלות";
   if (cls === "first"){
-    const bus = rate ? num("busPrice") / rate : 0;
+    const bus = toUsd(num("busPrice"));
     flightRec = Math.min(flight, bus);
     flightNote = "עד מחיר מחלקת עסקים";
     if (flight && !bus) warns.push("במחלקה ראשונה יש להזין את מחיר הכרטיס במחלקת עסקים — בלעדיו לא מוכר דבר.");
@@ -755,15 +818,22 @@ function calc(){
   } else if (N > 0){
     const n1 = Math.min(N, 7), n2 = N - n1;
     const a1 = Math.min(p, P.first7 * m) * n1;
-    const per2 = p <= P.floor * m ? p : Math.max(P.pct * Math.min(p, P.first7 * m), P.floor * m);
+    // מהלילה ה-8: עד $160 — במלואה; מעל — 75% מההוצאה, לא פחות מ-$160 ולא יותר מ-$274
+    const per2 = p <= P.floor * m ? p : Math.min(Math.max(P.pct * p, P.floor * m), P.cap8 * m);
     lodgeRec = a1 + per2 * n2;
     lodgeNote = n2 ? `7 לילות עד $${Math.round(P.first7*m)}; ${n2} לילות נוספים לפי כלל ה-75%` : `עד $${Math.round(P.first7*m)} ללילה`;
   }
   $("perNight").textContent = N ? `ממוצע ללילה: ${fUsd(p)}` : "";
 
   const D = trip.biz;
+  const noLodgeCost = lodgeM.a === 0;
   let Dno = Math.floor(num("daysNoLodge"));
-  if (Dno > D){ Dno = D; warns.push("מספר הימים ללא לינה גדול מסך ימי השהייה — חושב לפי סך הימים."); }
+  if (noLodgeCost) Dno = D;   // לא נרשמו הוצאות לינה — כל הימים לפי התקרה ללא לינה
+  else if (Dno > D){ Dno = D; warns.push("מספר הימים ללא לינה גדול מסך ימי השהייה — חושב לפי סך הימים."); }
+  $("daysNoLodge").disabled = noLodgeCost;
+  $("noLodgeHint").textContent = noLodgeCost
+    ? `לא הוזנו הוצאות לינה — כל ${D || ""} הימים העסקיים לפי תקרה של $${+(P.stayWithout*m).toFixed(2)} ליום`.replace("כל  ", "כל ")
+    : "ימים עם לינה ללא תשלום (למשל אצל מכרים) — תקרה גבוהה יותר ליום";
   const stayCap = (D - Dno) * P.stayWith * m + Dno * P.stayWithout * m;
   const stayRaw = $("stayActual").value.trim();
   const stayM = toMoney("stayActual", "stayCur");
@@ -778,7 +848,6 @@ function calc(){
   if (N > 0 && D === 0) warns.push("הזנתם לילות לינה אך לא ימים עסקיים — הזינו תאריכי נסיעה וימים עסקיים בסעיף 3.");
   if (N > D && D > 0) warns.push("מספר הלילות העסקיים גדול ממספר הימים העסקיים — בדקו את הנתונים.");
   if (trip.nights && N > trip.nights) warns.push(`לפי התאריכים הנסיעה כוללת ${trip.nights} לילות בלבד, והוזנו ${N}.`);
-  if (D - Dno > 0 && N === 0) warns.push("סימנתם ימים עם לינה, אבל לא הזנתם הוצאות לינה. אם לא שילמתם על לינה — עדכנו את \"ימים ללא הוצאות לינה\".");
 
   const carM = toMoney("carCost", "carCur");
   if (carM.missingRate) warns.push("חסר שער המרה למטבע שכירת הרכב (סעיף 2).");
@@ -788,6 +857,7 @@ function calc(){
   if (cC && !cD) warns.push("הזינו את מספר ימי שכירת הרכב — התקרה היא לפי יום.");
 
   const conf = num("conf");
+  if (!rate && (fAmt || lodgeM.a || stayM.a || carM.a || conf)) warns.push("חסר שער הדולר — הזינו תאריך יציאה בסעיף 3 כדי למשוך את השער היציג, או הזינו שער ידנית בסעיף 2.");
   const rows = [
     ["טיסה", flight, flightRec, flightNote],
     ["לינה", L, lodgeRec, lodgeNote],
@@ -800,8 +870,10 @@ function calc(){
     `<tr><td>${r[0]}${r[1] && r[3] ? `<small>${esc(r[3])}</small>` : ""}</td><td class="num">${fUsd(r[1])}</td><td class="num">${fUsd(r[2])}</td></tr>`
   ).join("") + `<tr class="tot"><td>סה"כ</td><td class="num">${fUsd(totAct)}</td><td class="num">${fUsd(totRec)}</td></tr>`;
   $("totIls").textContent = fIls(totRec * rate);
-  $("totUsd").textContent = `${fUsd(totRec)} · לפי שער ${rate.toFixed(2)} ₪`;
-  $("saving").textContent = fUsd(totRec);
+  const anyAmt = fAmt || lodgeM.a || stayM.a || carM.a || conf;
+  $("totUsd").textContent = rate ? `${fUsd(totRec)} · לפי שער ${rate.toFixed(2)} ₪` : (anyAmt ? "⚠ חסר שער דולר (סעיף 2) — הסכומים לא חושבו במלואם" : "השער יתעדכן לפי תאריך היציאה");
+  $("rate").classList.toggle("miss", !rate && !!anyAmt);
+  $("saving").textContent = fIls(totRec * rate);
   $("notRec").textContent = fIls(Math.max(totAct - totRec, 0) * rate);
   $("warnings").innerHTML = warns.map(w => `<div class="warn">${esc(w)}</div>`).join("");
   last = { rows, totAct, totRec, rate, warns, country: sel.value || "ארה\"ב / אחרת", boosted: !!sel.value, N, D, trip };
@@ -955,7 +1027,7 @@ function reportPages(sigUrl, docs){
     ["תאריכי הנסיעה", t.total ? `${fDate(t.dep)} – ${fDate(t.ret)}` : "—"],
     ["ימים בחו\"ל", t.total ? `${t.total} (${t.biz} עסקיים${t.priv ? `, ${t.priv} פרטיים` : ""})` : (L.D ? `${L.D} עסקיים` : "—")],
     ["לילות עסקיים במלון", L.N || 0],
-    ["שער דולר בחישוב", `${L.rate.toFixed(3)} ₪`]
+    ["שער דולר בחישוב", L.rate ? `${L.rate.toFixed(3)} ₪` : "—"]
   ];
   const p1 = `<div class="pr-page">${head}
     <h1 class="pr-title">דוח הוצאות נסיעה לחו"ל</h1>
