@@ -361,7 +361,7 @@ const BRAND = {
       <label class="toggle" id="tPensionWrap"><input type="checkbox" id="tPension"> כולל פנסיה וקרן השתלמות</label>
       <label class="toggle" id="tSpouseWrap"><input type="checkbox" id="tSpouse"> בן/בת זוג עובד/ת בעסק</label>
       <label class="toggle" id="tWalletWrap"><input type="checkbox" id="tWallet"> 70%+ מההכנסה מלקוח יחיד (חברת ארנק)</label>
-      <label class="toggle" id="tConsWrap"><input type="checkbox" id="tCons"> חישוב שמרני (מס דיבידנד עתידי על העודפים)</label>
+      <label class="toggle" id="tConsWrap"><input type="checkbox" id="tCons"> חישוב שמרני (עלות רווחים לא מחולקים מעל 750K — 81א–81ו)</label>
       <label class="toggle on" id="tSetupWrap"><input type="checkbox" id="tSetup" checked> כלול עלויות הקמה חד-פעמיות בשנה הראשונה</label>
     </div>
 
@@ -518,8 +518,15 @@ const BRAND = {
             <div class="ginput"><input type="number" id="pAreaPct" value="0" step="0.5"><span class="unit">%</span></div></label>
           <label>תקרת הכנסה מזכה (שנתי)
             <div class="ginput"><input type="number" id="pAreaCeil" value="0"><span class="unit">₪</span></div></label>
+          <div class="subhead">רווחים לא מחולקים — חישוב שמרני (סעיפים 81א–81ו)</div>
+          <label>סף פטור (רווחים נצברים)
+            <div class="ginput"><input type="number" id="consThreshold" value="750000"><span class="unit">₪</span></div></label>
+          <label>מסלול א' — שיעור חלוקה כפוי
+            <div class="ginput"><input type="number" id="consDistPct" value="6" step="0.5"><span class="unit">%</span></div></label>
+          <label>מסלול ב' — תוספת מס שנתית
+            <div class="ginput"><input type="number" id="consSurtax" value="2" step="0.5"><span class="unit">%</span></div></label>
         </div>
-        <p class="chart-note">את היישוב בוחרים במסך הראשי (שדה "אזור ספר"), שממלא כאן אוטומטית את השיעור והתקרה מטבלת רשות המסים 2026. ניתן לעקוף ידנית. הזיכוי = שיעור × ההכנסה מיגיעה אישית עד התקרה, וחל על הכנסת העסק (עוסק) ועל שכר הבעלים (בחברה) — <b>לא</b> על דיבידנד. אילת וכוחות הביטחון כפופים להסדר נפרד.</p>
+        <p class="chart-note">את היישוב בוחרים במסך הראשי (שדה "אזור ספר"), שממלא כאן אוטומטית את השיעור והתקרה מטבלת רשות המסים 2026. ניתן לעקוף ידנית. הזיכוי = שיעור × ההכנסה מיגיעה אישית עד התקרה, וחל על הכנסת העסק (עוסק) ועל שכר הבעלים (בחברה) — <b>לא</b> על דיבידנד. אילת וכוחות הביטחון כפופים להסדר נפרד.<br><b>חישוב שמרני:</b> עלות שנתית חלה רק על עודפים <b>מעל סף הפטור (₪750K)</b>, לפי המסלול הזול: א' = חלוקת 6% × מס דיבידנד (≈1.8%), ב' = תוספת מס 2%. הסף חל כאן על הרווח השנתי שנשאר (קירוב למודל שנתי — החוק חל על רווחים <b>נצברים</b>).</p>
       </div>
     </details>
   </section>
@@ -644,6 +651,8 @@ function P(){ // אוסף פרמטרים נערכים מה-UI
     eePenPct:num('eePenPct')/100, eeHishtPct:num('eeHishtPct')/100, socialCeil:num('socialCeil'),
     // בן/בת זוג עובד/ת בעסק
     spouseGross:num('spouseGross'), spouseCredit:num('spouseCredit'),
+    // רווחים לא מחולקים (סעיפים 81א–81ו) — סף פטור ושיעורי המסלולים
+    consThreshold:num('consThreshold'), consDistPct:num('consDistPct')/100, consSurtax:num('consSurtax')/100,
   };
 }
 const GREEN = {none:0, hybrid:580, plugin:1150, electric:1380};
@@ -698,14 +707,23 @@ function niCtrl(salary, p){ // מחזיר עובד + מעסיק (בעל שליט
   return {emp, employer};
 }
 
-// בן/בת זוג עובד/ת בעסק — שכיר/ה לכל דבר (מס + ב״ל), עם נקודות זיכוי משלו/ה
+// בן/בת זוג עובד/ת בעסק — שכיר/ה לכל דבר (מס + ב״ל + הפרשות סוציאליות), עם נקודות זיכוי משלו/ה
 function spouseCalc(p, opts){
-  if(!opts.spouse || p.spouseGross<=0) return {cost:0, net:0, tax:0, emp:0, employer:0, gross:0};
+  if(!opts.spouse || p.spouseGross<=0)
+    return {cost:0, net:0, tax:0, emp:0, employer:0, gross:0, empSocial:0, eeContrib:0, savings:0};
   const ni = niCtrl(p.spouseGross, p);
   const tax = personalTax(p.spouseGross, p.spouseCredit, p);
-  const net = p.spouseGross - tax - ni.emp;
-  const cost = p.spouseGross + ni.employer;   // עלות מעביד (כולל ב״ל מעסיק) — מוכרת כהוצאה
-  return {cost, net, tax, emp:ni.emp, employer:ni.employer, gross:p.spouseGross};
+  // הפרשות סוציאליות לבן/הזוג כעובד/ת (פנסיה, פיצויים, קרן השתלמות), עד תקרת השכר
+  let empSocial=0, eeContrib=0, savings=0;
+  if(opts.pension){
+    const base = Math.min(p.spouseGross, p.socialCeil);
+    empSocial = (p.empPenPct + p.empPitzPct + p.empHishtPct) * base;  // צד מעסיק — מוכר כהוצאה
+    eeContrib = (p.eePenPct + p.eeHishtPct) * base;                   // צד עובד — יוצא מהנטו
+    savings   = empSocial + eeContrib;                                // נצבר בקופות (ערך למשק הבית)
+  }
+  const net = p.spouseGross - tax - ni.emp - eeContrib;
+  const cost = p.spouseGross + ni.employer + empSocial;   // עלות מעביד כוללת — מוכרת כהוצאה
+  return {cost, net, tax, emp:ni.emp, employer:ni.employer, gross:p.spouseGross, empSocial, eeContrib, savings};
 }
 
 // פנסיה וקרן השתלמות לעצמאי — מחזיר ניכויים, זיכוי וסכום שנצבר
@@ -761,10 +779,11 @@ function calcSole(profit, p, opts){
   const tax = Math.max(0, personalTax(taxableBase, p.creditPts, p) - ret.penCredit); // זיכוי 45א
   const savings = ret.deposited;                        // נצבר בקופות (ערך)
   const ownerCash = ownerBase - tax - ni.total - savings; // ← ownerBase הגולמי, מאפשר הפסד
-  const net = ownerCash + spouse.net + savings;          // ערך כלכלי כולל למשק הבית
+  const net = ownerCash + spouse.net + savings + spouse.savings; // ערך כלכלי כולל למשק הבית
   return {net, tax, ni:ni.total, op, vehDeduct, savings, ownerBase, baseForTax,
           penCredit:ret.penCredit, studyDeduct:ret.studyDeduct, penDeduct:ret.penDeduct,
-          ownerCash, spouseNet:spouse.net, spouseCost:spouse.cost, gross:profit, taxableBase};
+          ownerCash, spouseNet:spouse.net, spouseCost:spouse.cost, spouseSavings:spouse.savings,
+          gross:profit, taxableBase};
 }
 
 function calcCompany(profit, salaryReq, reten, p, opts){
@@ -814,13 +833,22 @@ function calcCompany(profit, salaryReq, reten, p, opts){
   const dividendNet = dividend - divTax;
 
   const pocket = salaryNet + dividendNet + spouse.net;
-  const retainedValue = (opts.cons && retained>0) ? retained*(1-p.div) : retained;
-  const totalValue = pocket + retainedValue + savings;
+  // רווחים לא מחולקים (סעיפים 81א–81ו): עלות שנתית רק על עודפים מעל סף הפטור (₪750K),
+  // לפי המסלול הזול מבין מסלול א' (חלוקת 6% × מס דיבידנד ≈1.8%) ומסלול ב' (תוספת מס 2%)
+  let consCost = 0;
+  if(opts.cons && retained > 0){
+    const excess = Math.max(0, retained - p.consThreshold);
+    const trackA = excess * p.consDistPct * p.div;   // מסלול א': חלוקה כפוי × מס דיבידנד
+    const trackB = excess * p.consSurtax;            // מסלול ב': תוספת מס שנתית
+    consCost = Math.min(trackA, trackB);
+  }
+  const retainedValue = retained - consCost;
+  const totalValue = pocket + retainedValue + savings + spouse.savings;
 
   return {
-    totalValue, pocket, salaryNet, dividendNet, retained, retainedValue, savings,
+    totalValue, pocket, salaryNet, dividendNet, retained, retainedValue, savings, consCost,
     corpTax, salaryTax, divTax, niEmp:niC.emp, niEmployer:niC.employer,
-    empSocial, eeContrib, employerCost, spouseNet:spouse.net, spouseCost:spouse.cost,
+    empSocial, eeContrib, employerCost, spouseNet:spouse.net, spouseCost:spouse.cost, spouseSavings:spouse.savings,
     op, setup, sv, dividend, afterTaxCash, salary, vehCompanyDeduct,
     opProfit: profit - op - setup - vehCompanyDeduct - spouse.cost
   };
@@ -912,6 +940,7 @@ function update(){
   compRows += row('שכר נטו ביד', comp.salaryNet);
   if(comp.dividendNet!==0) compRows += row('דיבידנד נטו ביד', comp.dividendNet);
   if(s.opts.pension && comp.savings>0)  compRows += row('פנסיה + קרן השתלמות (נצבר)', comp.savings);
+  if(s.opts.cons && comp.consCost>0) compRows += rowMuted('− עלות רווחים לא מחולקים (81א–81ו)', comp.consCost);
   compRows += row('עודפים בחברה' + (s.opts.cons?' (אחרי מס עתידי)':''), comp.retainedValue);
   if(s.opts.spouse && comp.spouseNet>0) compRows += rowMuted('+ נטו בן/בת זוג (זהה בשני המסלולים)', comp.spouseNet);
   document.getElementById('compRows').innerHTML = compRows;
@@ -1157,6 +1186,7 @@ function wire(){
     '#carValue,#carUpkeep,#carFuel,'+
     '#soleBkMonth,#soleReport,#compBkMonth,#compReport,#compRegYearly,#compRegOnce,#compLawyer,#setupYears,'+
     '#pCorp,#pDiv,#pCredit,#pSurO,#pSurC,#pSurT,#pAreaPct,#pAreaCeil,'+
+    '#consThreshold,#consDistPct,#consSurtax,'+
     '#niSelfLow,#niSelfHigh,#niHealthLow,#niHealthHigh,#niDeduct,'+
     '#ctrlLowEmp,#ctrlHighEmp,#ctrlLowEmployer,#ctrlHighEmployer,'+
     '#spouseCredit,'+
