@@ -647,7 +647,12 @@
      (/api/cbs/* → https://api.cbs.gov.il/*), which avoids CORS issues.
      If that is unavailable (e.g. opening the file locally) it falls back
      to calling the CBS API directly. */
-  var ENDPOINTS = ['/api/cbs/', 'https://api.cbs.gov.il/'];
+  /* CBS's firewall now answers browser fetches (even through the proxy) with
+     an HTML error page, so the server-side Netlify function comes first. */
+  var FUNCTION = '/.netlify/functions/cbs-calc';
+  var ENDPOINTS = /yaar\.biz$|netlify\.app$/.test(location.hostname)
+    ? [FUNCTION, '/api/cbs/', 'https://api.cbs.gov.il/']
+    : ['/api/cbs/', 'https://api.cbs.gov.il/'];
   var goodEndpoint = null;
 
   var mode = 'known';
@@ -708,12 +713,14 @@
       '?value=' + encodeURIComponent(value) +
       '&date=' + fromIso + '&toDate=' + toIso +
       '&format=json&download=false&lang=en';
+    var fnUrl = FUNCTION + '?code=' + code + '&value=' + encodeURIComponent(value) +
+      '&date=' + fromIso + '&toDate=' + toIso;
     var list = goodEndpoint ? [goodEndpoint] : ENDPOINTS.slice();
     var i = 0, lastErr;
     function next() {
       if (i >= list.length) return Promise.reject(lastErr || new Error('no endpoint'));
       var base = list[i++];
-      return fetchJSON(base + path, 20000).then(function (j) {
+      return fetchJSON(base === FUNCTION ? fnUrl : base + path, 20000).then(function (j) {
         if (!j || !j.answer) throw new Error('bad response');
         goodEndpoint = base;
         return j.answer;
@@ -797,7 +804,9 @@
 
     var calls = rows.map(function (r) { return cbsCalc(code, apiDate(r.date), toApi, r.amount); });
     // One extra call only to learn the base year of the determining index (for display).
-    var toBaseCall = cbsCalc(code, toApi, toApi, 100).catch(function () { return null; });
+    // (CBS answers 500 when date == toDate, so ask from 40 days earlier.)
+    var dB = new Date(toApi + 'T00:00:00'); dB.setDate(dB.getDate() - 40);
+    var toBaseCall = cbsCalc(code, iso(dB), toApi, 100).catch(function () { return null; });
 
     Promise.all(calls).then(function (answers) {
       return toBaseCall.then(function (tb) { render(rows, answers, tb, toIso, pct); });
