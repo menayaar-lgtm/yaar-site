@@ -341,6 +341,11 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
       </div>
       <div class="hint" style="margin:-4px 0 6px">יום / חודש / שנה — אפשר לכתוב שנה בשתי ספרות (26 ← 2026).</div>
       <div class="note hidden" id="tripSummary"></div>
+      <div class="field" style="margin-top:12px">
+        <label for="travelers">מספר נוסעים</label>
+        <input id="travelers" type="number" inputmode="numeric" min="1" step="1" value="1">
+        <div class="hint" id="travHint">נוסעים שנסיעתם נדרשה לעסק (למשל שותף או עובד). תקרות הלינה והאש"ל מוכפלות במספר הנוסעים; תקרת הרכב — לא</div>
+      </div>
       <div class="row" style="margin-top:12px">
         <div class="field">
           <label for="bizDays">מתוכם ימים עסקיים</label>
@@ -681,7 +686,7 @@ const dateDep = makeDateField($("dep")), dateRet = makeDateField($("ret"), () =>
 /* ===== שערים יציגים ליום הטיסה (בנק ישראל, גיבוי: ECB) ===== */
 const FX_CODES = ["USD","EUR","GBP","CHF"];
 const FX_INPUT = { USD:"rate", EUR:"rateEUR", GBP:"rateGBP", CHF:"rateCHF" };
-let fxReq = 0, fxDateKey = null;
+let fxReq = 0, fxDateKey = null, lastFx = null;   // lastFx: השער שנמשך אוטומטית ותיאור המקור
 const iso = t => new Date(t).toISOString().slice(0, 10);
 function setFxStatus(html, cls){ const el = $("fxStatus"); el.innerHTML = html; el.className = "fx-status " + (cls || ""); }
 async function fetchBOI(start, end){
@@ -728,6 +733,7 @@ async function updateRatesForDate(t){
   if (my !== fxReq) return;
   if (!data){ setFxStatus("לא הצלחנו למשוך את השער אוטומטית. הזינו את השער היציג של בנק ישראל ליום הטיסה ידנית" + (/yaar\.biz$/.test(location.hostname) ? "." : " (באתר יער צפון השער נמשך אוטומטית)."), "err"); return; }
   FX_CODES.forEach(c => { if (data.rates[c]) $(FX_INPUT[c]).value = +data.rates[c].v.toFixed(4); });
+  lastFx = { v: +(+data.rates.USD.v).toFixed(4), html: null, src: data.src.includes("גיבוי") ? "השער שנמשך מהבנק המרכזי האירופי" : "השער היציג של בנק ישראל שנמשך" };
   const pubDate = data.rates.USD.date, pubT = Date.UTC(...pubDate.split("-").map((x, i) => i === 1 ? x - 1 : +x));
   let msg = `✓ שער יציג — ${data.src}: דולר <b>${(+data.rates.USD.v).toFixed(3)} ₪</b>`;
   if (future) msg += ` · יום הטיסה עוד לא הגיע — הוצג השער האחרון שפורסם (${fDate(pubT)})`;
@@ -735,9 +741,16 @@ async function updateRatesForDate(t){
   else msg += ` · ליום ${fDate(t)}`;
   if (data.src.includes("גיבוי")) msg += ` · <b>שימו לב:</b> זה אינו השער היציג של בנק ישראל — מומלץ לבדוק ולתקן ידנית`;
   setFxStatus(msg, "ok");
+  lastFx.html = msg;
   calc();
 }
 
+$("rate").addEventListener("input", () => {
+  if (!lastFx) return;
+  const v = num("rate");
+  if (v && Math.abs(v - lastFx.v) > 1e-6) setFxStatus(`שער הדולר שונה ידנית ל-<b>${v} ₪</b> (${lastFx.src}: ${lastFx.v} ₪). החישוב לפי השער הידני.`, "err");
+  else if (lastFx.html) setFxStatus(lastFx.html, "ok");
+});
 function readTrip(warns){
   let dep = dateDep.get(), ret = dateRet.get();
   if (Number.isNaN(dep)) { warns.push("תאריך היציאה אינו תקין."); dep = null; }
@@ -809,21 +822,23 @@ function calc(){
   $("lodgingHint").textContent = lodgeM.a
     ? (lodgeM.c === "USD" ? `≈ ${fIls(lodgeM.ils)}` : `≈ ${fIls(lodgeM.ils)} · ${fUsd(lodgeM.usd)}`) + " · לפי קבלות"
     : "לפי קבלות; ארוחת בוקר הכלולה במחיר — חלק מהלינה";
+  const T = Math.max(1, Math.floor(num("travelers")) || 1);   // מספר נוסעים — התקרות לאדם
   const N = Math.floor(num("nights")), L = lodgeM.usd;
-  const p = N ? L / N : 0;
+  const p = N ? L / N / T : 0;   // עלות ללילה לנוסע
   let lodgeRec = 0, lodgeNote = "";
   if (N > 0 && Math.max(N, trip.nights) > 90){
-    lodgeRec = Math.min(p, P.longStay * m) * N;
+    lodgeRec = Math.min(p, P.longStay * m) * N * T;
     lodgeNote = `מעל 90 לילות: עד $${Math.round(P.longStay*m)} ללילה`;
   } else if (N > 0){
     const n1 = Math.min(N, 7), n2 = N - n1;
     const a1 = Math.min(p, P.first7 * m) * n1;
     // מהלילה ה-8: עד $160 — במלואה; מעל — 75% מההוצאה, לא פחות מ-$160 ולא יותר מ-$274
     const per2 = p <= P.floor * m ? p : Math.min(Math.max(P.pct * p, P.floor * m), P.cap8 * m);
-    lodgeRec = a1 + per2 * n2;
+    lodgeRec = (a1 + per2 * n2) * T;
     lodgeNote = n2 ? `7 לילות עד $${Math.round(P.first7*m)}; ${n2} לילות נוספים לפי כלל ה-75%` : `עד $${Math.round(P.first7*m)} ללילה`;
   }
-  $("perNight").textContent = N ? `ממוצע ללילה: ${fUsd(p)}` : "";
+  if (T > 1 && lodgeNote) lodgeNote += ` · לכל אחד מ-${T} הנוסעים`;
+  $("perNight").textContent = N ? (T > 1 ? `ממוצע ללילה: ${fUsd(p * T)} · לנוסע: ${fUsd(p)}` : `ממוצע ללילה: ${fUsd(p)}`) : "";
 
   const D = trip.biz;
   const noLodgeCost = lodgeM.a === 0;
@@ -834,7 +849,7 @@ function calc(){
   $("noLodgeHint").textContent = noLodgeCost
     ? `לא הוזנו הוצאות לינה — כל ${D || ""} הימים העסקיים לפי תקרה של $${+(P.stayWithout*m).toFixed(2)} ליום`.replace("כל  ", "כל ")
     : "ימים עם לינה ללא תשלום (למשל אצל מכרים) — תקרה גבוהה יותר ליום";
-  const stayCap = (D - Dno) * P.stayWith * m + Dno * P.stayWithout * m;
+  const stayCap = ((D - Dno) * P.stayWith * m + Dno * P.stayWithout * m) * T;
   const stayRaw = $("stayActual").value.trim();
   const stayM = toMoney("stayActual", "stayCur");
   if (stayM.missingRate) warns.push("חסר שער המרה למטבע הוצאות השהייה (סעיף 2).");
@@ -844,7 +859,9 @@ function calc(){
   const stayActual = stayRaw === "" ? null : stayM.usd;
   const stayRec = stayActual === null ? stayCap : Math.min(stayActual, stayCap);
   const stayShown = stayActual === null ? stayCap : stayActual;
-  const stayNote = `תקרה ${fUsd(stayCap)} (${D - Dno}×$${+(P.stayWith*m).toFixed(1)}${Dno ? ` + ${Dno}×$${+(P.stayWithout*m).toFixed(2)}` : ""})${stayActual === null ? " · לפי התקרה, ללא הוצאות בפועל" : ""}`;
+  const stayParts = [D - Dno ? `${D - Dno}×$${+(P.stayWith*m).toFixed(1)}` : "", Dno ? `${Dno}×$${+(P.stayWithout*m).toFixed(2)}` : ""].filter(Boolean);
+  const stayCalc = T > 1 ? (stayParts.length > 1 ? `(${stayParts.join(" + ")})` : stayParts.join("")) + ` × ${T} נוסעים` : stayParts.join(" + ");
+  const stayNote = `תקרה ${fUsd(stayCap)} (${stayCalc})${stayActual === null ? " · לפי התקרה, ללא הוצאות בפועל" : ""}`;
   if (N > 0 && D === 0) warns.push("הזנתם לילות לינה אך לא ימים עסקיים — הזינו תאריכי נסיעה וימים עסקיים בסעיף 3.");
   if (N > D && D > 0) warns.push("מספר הלילות העסקיים גדול ממספר הימים העסקיים — בדקו את הנתונים.");
   if (trip.nights && N > trip.nights) warns.push(`לפי התאריכים הנסיעה כוללת ${trip.nights} לילות בלבד, והוזנו ${N}.`);
@@ -876,7 +893,7 @@ function calc(){
   $("saving").textContent = fIls(totRec * rate);
   $("notRec").textContent = fIls(Math.max(totAct - totRec, 0) * rate);
   $("warnings").innerHTML = warns.map(w => `<div class="warn">${esc(w)}</div>`).join("");
-  last = { rows, totAct, totRec, rate, warns, country: sel.value || "ארה\"ב / אחרת", boosted: !!sel.value, N, D, trip };
+  last = { rows, totAct, totRec, rate, warns, T, country: sel.value || "ארה\"ב / אחרת", boosted: !!sel.value, N, D, trip };
   renderDecl(); renderStatus();
 }
 
@@ -891,7 +908,7 @@ function declHtml(){
   return `<p style="margin:0">אני הח"מ, <b>${esc(name)}</b>, ת.ז <b>${esc(id)}</b>${val("bizName") ? `, בעל/ת העסק <b>${esc(val("bizName"))}</b>${val("bizId") ? ` (ח.פ / ע.מ ${esc(val("bizId"))})` : ""}` : (val("bizId") ? `, בעל/ת עסק מס' ${esc(val("bizId"))}` : "")}, מצהיר/ה בזאת כי:</p>
   <ol>
     <li><i>1.</i><span>הנסיעה לחו"ל${dest ? ` ל${esc(dest)}` : ""} בתאריכים ${dates} הייתה נסיעה עסקית, שנועדה לצורך ייצור הכנסתי מהעסק.</span></li>
-    <li><i>2.</i><span>כל ההוצאות שפירטתי בדוח זה וכל המסמכים שצירפתי אליו הוצאו על ידי עבור העסק בלבד, ואינם כוללים הוצאות פרטיות או הוצאות של בני משפחה או מלווים.</span></li>
+    <li><i>2.</i><span>כל ההוצאות שפירטתי בדוח זה וכל המסמכים שצירפתי אליו הוצאו על ידי עבור העסק בלבד${last && last.T > 1 ? `, וכוללים ${last.T} נוסעים שנסיעתם נדרשה לצורך העסק; ההוצאות אינן כוללות הוצאות פרטיות או הוצאות של מלווים שנסיעתם לא נדרשה לעסק` : ", ואינם כוללים הוצאות פרטיות או הוצאות של בני משפחה או מלווים"}.</span></li>
     <li><i>3.</i><span>הימים שסימנתי כימים עסקיים הוקדשו לפעילות העסק, וכל הפרטים שמסרתי בדוח נכונים ומלאים.</span></li>
     <li><i>4.</i><span>ידוע לי שההכרה בהוצאות נתונה לשיקול דעת פקיד השומה ומותנית בתיעוד מלא, ואני מתחייב/ת לשמור את המסמכים המקוריים ולהציגם לפי דרישה.</span></li>
   </ol>`;
@@ -1014,7 +1031,9 @@ function renderStatus(){}
 function reportPages(sigUrl, docs){
   const L = last, t = L.trip, logo = $("logoImg").src;
   const now = new Date();
-  const fx = $("fxStatus").classList.contains("ok") ? $("fxStatus").textContent.replace(/^✓\s*/, "") : `שער שהוזן ידנית: ${L.rate} ₪ לדולר`;
+  const auto = lastFx && Math.abs(L.rate - lastFx.v) < 1e-6 && $("fxStatus").classList.contains("ok");
+  const fx = auto ? $("fxStatus").textContent.replace(/^✓\s*/, "")
+    : L.rate ? `שער שהוזן ידנית: ${L.rate} ₪ לדולר` + (lastFx ? ` (${lastFx.src}: ${lastFx.v} ₪)` : "") : "—";
   const rows = L.rows.filter(r => r[1] || r[2]);
   const head = `<div class="pr-head"><img src="${logo}" alt="יער צפון"><div class="meta">הופק: ${now.toLocaleDateString("he-IL")} ${now.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"})}<br>www.yaar.biz</div></div>`;
   const foot = n => `<div class="pr-foot"><span><b>יער צפון</b> · הנהלת חשבונות וראיית חשבון · 04-6762466 · office@yaar.biz</span><span>${esc(val("fullName"))} · עמוד ${n}</span></div>`;
@@ -1027,6 +1046,7 @@ function reportPages(sigUrl, docs){
     ["תאריכי הנסיעה", t.total ? `${fDate(t.dep)} – ${fDate(t.ret)}` : "—"],
     ["ימים בחו\"ל", t.total ? `${t.total} (${t.biz} עסקיים${t.priv ? `, ${t.priv} פרטיים` : ""})` : (L.D ? `${L.D} עסקיים` : "—")],
     ["לילות עסקיים במלון", L.N || 0],
+    ["מספר נוסעים", L.T],
     ["שער דולר בחישוב", L.rate ? `${L.rate.toFixed(3)} ₪` : "—"]
   ];
   const p1 = `<div class="pr-page">${head}
