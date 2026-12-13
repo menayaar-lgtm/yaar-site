@@ -344,7 +344,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
       <div class="field" style="margin-top:12px">
         <label for="travelers">מספר נוסעים</label>
         <input id="travelers" type="number" inputmode="numeric" min="1" step="1" value="1">
-        <div class="hint" id="travHint">נוסעים שנסיעתם נדרשה לעסק (למשל שותף או עובד). תקרות הלינה והאש"ל מוכפלות במספר הנוסעים; תקרת הרכב — לא</div>
+        <div class="hint" id="travHint">נוסעים שנסיעתם נדרשה לעסק (למשל שותף או עובד). תקרות הלינה והאש"ל מוכפלות במספר הנוסעים; תקרת הרכב — לא. בטיסה, בלינה ובשהייה מזינים את הסכום הכולל לכל הנוסעים</div>
       </div>
       <div class="row" style="margin-top:12px">
         <div class="field">
@@ -364,7 +364,7 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
       <h3><span class="n">4</span>טיסה</h3>
       <div class="row">
         <div class="field">
-          <label for="flight">עלות כרטיסי הטיסה</label>
+          <label for="flight">עלות כרטיסי הטיסה (סה"כ)</label>
           <div class="money">
             <input id="flight" type="number" inputmode="decimal" min="0" placeholder="0">
             <select id="flightCur" class="cur" aria-label="מטבע הטיסה"></select>
@@ -789,6 +789,8 @@ function calc(){
   const warns = [];
   const trip = readTrip(warns);
 
+  const T = Math.max(1, Math.floor(num("travelers")) || 1);   // מספר נוסעים — התקרות לאדם
+  const flightBase = T > 1 ? `סה"כ כל ${T} הכרטיסים כפי ששולמו — כולל מיסי נמל ומזוודות` : "כפי ששולם — כולל מיסי נמל ומזוודות";
   const fCur = $("flightCur").value, fAmt = num("flight"), cls = $("cls").value;
   const fRate = rateOf(fCur);
   const toUsd = a => fCur === "USD" ? a : (rate ? a * fRate / rate : 0);
@@ -800,8 +802,8 @@ function calc(){
   $("flightHint").textContent = fAmt && fCur !== "USD" && (!rate || !fRate)
     ? "⚠ חסר שער המרה — הזינו תאריך יציאה בסעיף 3 או שער ידני בסעיף 2, ואז הסכום ייכנס לחישוב"
     : fAmt && rate && fRate
-    ? (fCur === "ILS" ? `≈ ${fUsd(flight)}` : fCur === "USD" ? `≈ ${fIls(fAmt * rate)}` : `≈ ${fIls(fAmt * fRate)} · ${fUsd(flight)}`) + " · כולל מיסי נמל ומזוודות"
-    : "כפי ששולם — כולל מיסי נמל ומזוודות";
+    ? (fCur === "ILS" ? `≈ ${fUsd(flight)}` : fCur === "USD" ? `≈ ${fIls(fAmt * rate)}` : `≈ ${fIls(fAmt * fRate)} · ${fUsd(flight)}`) + (T > 1 ? ` · סה"כ ל-${T} נוסעים` : "") + " · כולל מיסי נמל ומזוודות"
+    : flightBase;
   $("busWrap").classList.toggle("hidden", cls !== "first");
   let flightRec = flight, flightNote = "מלוא העלות";
   if (cls === "first"){
@@ -822,7 +824,6 @@ function calc(){
   $("lodgingHint").textContent = lodgeM.a
     ? (lodgeM.c === "USD" ? `≈ ${fIls(lodgeM.ils)}` : `≈ ${fIls(lodgeM.ils)} · ${fUsd(lodgeM.usd)}`) + " · לפי קבלות"
     : "לפי קבלות; ארוחת בוקר הכלולה במחיר — חלק מהלינה";
-  const T = Math.max(1, Math.floor(num("travelers")) || 1);   // מספר נוסעים — התקרות לאדם
   const N = Math.floor(num("nights")), L = lodgeM.usd;
   const p = N ? L / N / T : 0;   // עלות ללילה לנוסע
   let lodgeRec = 0, lodgeNote = "";
