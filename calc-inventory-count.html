@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דף עזר לספירת מלאי | יער צפון</title>
+<meta name="claude:search" content="דף עזר לספירת מלאי לסוף שנת המס ללקוחות משרד הנהלת חשבונות. ממלאים רשימת בדיקה, פרטי ספירה וחתך מסמכים, רושמים פריטים בטבלה שמחשבת שווי מלאי, חותמים על הצהרה ומורידים קובץ PDF או גיליונות ספירה ריקים. עמוד ממותג בירוק יער, בעברית.">
+<meta name="description" content="דף עזר לספירת מלאי לסוף שנת המס — מדריך שלב אחר שלב, רשימת מלאי שמחשבת שווי לבד, הצהרה וחתימה, והורדה או שליחה כקובץ PDF למשרד.">
+<link rel="canonical" href="https://www.yaar.biz/calc-inventory-count">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="דף עזר לספירת מלאי | יער צפון">
+<meta property="og:description" content="סופרים, ממלאים, חותמים — ושולחים למשרד קובץ PDF מסודר של רשימת המלאי.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;800;900&family=Assistant:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the firm's own helper page — calm, practical, a checklist you can trust
+   IDEA: the whole year-end count in one place: what to do, a list that values itself, a signed PDF
+   COLOUR and TYPE: forest green + amber from yaar.biz; Frank Ruhl Libre + Assistant (same as the travel report page) */
+:root{
+  --brand:#2C5742;--brand-dark:#1F3F30;--brand-soft:#E8F0EA;--accent:#B0823C;--accent-soft:#f6eedf;
+  --bg:#F3F6F1;--card:#ffffff;--ink:#1B241F;--muted:#5E6B62;--line:#E2E6DE;
+  --warn:#9a5b12;--warn-bg:#fdf3e2;--err:#b3261e;--radius:14px;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{font-family:'Assistant',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:'Frank Ruhl Libre',serif;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.topbar{background:var(--brand-dark);color:#dfe9e3;font-size:13px}
+.topbar .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;padding-block:6px}
+header.site{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo img{height:54px;width:auto;display:block}
+nav.main{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+nav.main a{text-decoration:none;color:var(--muted)}
+nav.main a:hover,nav.main a.on{color:var(--brand)}
+.hero{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-dark) 100%);color:#fff;padding:40px 0 70px}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:3px 12px;border-radius:99px;font-size:13px}
+.hero h1{font-size:clamp(26px,4.5vw,40px);line-height:1.2;margin:14px 0 10px;text-wrap:balance}
+.hero p{max-width:760px;margin:0;color:#d7e5dd}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none;font-size:14px}
+.steps li{background:rgba(255,255,255,.1);border-radius:99px;padding:4px 12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;margin-top:-44px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:0 6px 24px rgba(20,51,38,.08);border:1px solid var(--line);padding:22px}
+.card h2{margin:0 0 4px;font-size:20px;color:var(--brand)}
+.sec{border-top:1px dashed var(--line);padding-top:18px;margin-top:18px}
+.sec.first{border-top:0;margin-top:8px;padding-top:0}
+.sec h3{margin:0 0 10px;font-size:17px;display:flex;align-items:center;gap:8px}
+.sec h3 .n{background:var(--brand-soft);color:var(--brand);width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;flex:none}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:620px){.row,.row3{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+label .req{color:var(--err)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:3px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcfb;color:var(--ink)}
+textarea{resize:vertical;min-height:72px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brand);outline-offset:1px;background:#fff}
+input.miss{border-color:var(--err);background:#fff6f5}
+.field{margin-bottom:12px}
+.hidden{display:none!important}
+.note{background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--brand-dark)}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:8px}
+.errbox{background:#fdecea;color:var(--err);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.errbox ul{margin:4px 0 0;padding-inline-start:18px}
+.okbox{background:var(--brand-soft);color:var(--brand-dark);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+
+/* מדריך */
+.guide details{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#fff}
+.guide summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:700;display:flex;align-items:center;gap:10px;font-size:15.5px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary .ic{width:30px;height:30px;border-radius:8px;background:var(--brand-soft);display:grid;place-items:center;flex:none}
+.guide summary .ic svg{width:17px;height:17px;fill:var(--brand)}
+.guide summary .cnt{margin-inline-start:auto;font-size:12.5px;font-weight:600;color:var(--muted);background:var(--bg);border-radius:99px;padding:2px 10px}
+.guide summary .cnt.done{background:var(--brand);color:#fff}
+.guide summary::after{content:"";width:9px;height:9px;border-inline-start:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);margin-inline-start:4px;transition:transform .15s}
+.guide details[open] summary::after{transform:rotate(135deg)}
+.guide ul{list-style:none;margin:0;padding:0 14px 12px}
+.guide li{padding:6px 0;border-top:1px solid var(--line)}
+.guide li label{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;margin:0;cursor:pointer}
+.guide li input{width:19px;height:19px;flex:none;margin-top:3px;accent-color:var(--brand);padding:0}
+.guide li b{font-weight:700}
+.guide li small{display:block;color:var(--muted);font-size:13px}
+.guide li label.chk span{transition:color .15s}
+.guide li input:checked + span{color:var(--muted)}
+
+/* טבלת מלאי */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:9px;padding:8px 12px;min-height:40px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.tbtn svg{width:16px;height:16px;fill:currentColor}
+.tbtn:hover{background:var(--brand-soft)}
+.tbtn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tbtn.pri:hover{filter:brightness(1.07)}
+.tscroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;-webkit-overflow-scrolling:touch}
+table.inv{border-collapse:collapse;width:100%;min-width:1040px;font-size:14px}
+table.inv th{background:var(--brand);color:#fff;font-weight:600;font-size:13px;padding:8px 6px;text-align:right;position:sticky;top:0;white-space:nowrap}
+table.inv td{border-bottom:1px solid var(--line);padding:4px 4px;vertical-align:middle}
+table.inv tr:nth-child(even) td{background:#fafbf9}
+table.inv tr.other td{background:#f4f1fb}
+table.inv tr.bad td{background:#fff7ec}
+table.inv input,table.inv select{font-size:14.5px;padding:7px 8px;border-radius:7px;background:#fff}
+table.inv td.ix{color:var(--muted);text-align:center;font-size:12.5px;width:34px}
+table.inv td.tot{font-weight:700;text-align:left;direction:ltr;white-space:nowrap;font-variant-numeric:tabular-nums;width:104px;padding-inline:8px}
+table.inv td.tot small{display:block;font-weight:500;font-size:11px;color:var(--warn)}
+table.inv .num{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
+table.inv tfoot td{background:var(--brand-soft)!important;font-weight:700;padding:9px 8px}
+.del{width:34px;height:34px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);display:grid;place-items:center;padding:0}
+.del:hover{background:#fdecea;color:var(--err)}
+.del svg{width:16px;height:16px;fill:currentColor}
+.empty{padding:26px;text-align:center;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-inline-end:5px;border:1px solid var(--line)}
+
+/* מודאל הדבקה */
+.modal{position:fixed;inset:0;background:rgba(20,35,28,.45);z-index:30;display:grid;place-items:center;padding:16px}
+.modal .box{background:#fff;border-radius:14px;max-width:640px;width:100%;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.25);max-height:90vh;overflow:auto}
+.modal h3{margin:0 0 6px;color:var(--brand);font-size:20px}
+.modal textarea{min-height:180px;font-family:ui-monospace,monospace;font-size:13.5px;direction:rtl}
+.modal .acts{display:flex;gap:8px;justify-content:flex-start;margin-top:12px;flex-wrap:wrap}
+
+/* חתימה */
+.decl{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;line-height:1.7}
+.decl ol{list-style:none;margin:6px 0 0;padding:0}
+.decl li{margin-bottom:4px;display:flex;gap:8px}
+.decl li>i{font-style:normal;flex:none;min-width:14px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:15px;font-weight:600;cursor:pointer}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--brand);padding:0}
+.sigwrap{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;touch-action:none}
+.sigwrap.miss{border-color:var(--err)}
+.sigwrap canvas{display:block;width:100%;height:160px;cursor:crosshair;border-radius:12px}
+.sigwrap .ph{position:absolute;inset:0;display:grid;place-items:center;color:#a9b3ab;font-size:15px;pointer-events:none}
+.sigline{position:absolute;inset-inline:24px;bottom:36px;border-bottom:1px dashed #cfd6cd;pointer-events:none}
+.sigbar{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--muted);gap:8px;flex-wrap:wrap}
+.linkbtn{background:none;border:0;color:var(--brand);font:inherit;font-weight:700;cursor:pointer;padding:8px 4px}
+
+/* צד ימין */
+.results{position:sticky;top:90px}
+.big{background:var(--brand);color:#fff;border-radius:12px;padding:16px;text-align:center;margin:12px 0}
+.big .lbl{font-size:14px;color:#cfe0d6}
+.big .val{font-size:clamp(28px,4.4vw,36px);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
+.big .sub{font-size:13.5px;color:#cfe0d6}
+.sumtbl{width:100%;border-collapse:collapse;font-size:14px}
+.sumtbl td{padding:6px 2px;border-bottom:1px solid var(--line)}
+.sumtbl td.n{text-align:left;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.sumtbl tr.mut td{color:var(--muted)}
+.status{display:grid;gap:5px;margin:14px 0 0;padding:0;list-style:none;font-size:13.5px}
+.status li{display:flex;gap:8px;align-items:center}
+.status i{width:18px;height:18px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;background:var(--line);color:var(--muted)}
+.status li.ok i{background:var(--brand);color:#fff}
+.btns{display:grid;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 14px;min-height:46px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.btn-pdf{background:var(--brand);color:#fff;font-size:16px}
+.btn-share{background:var(--accent);color:#fff}
+.btn-ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(.95)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible,.tbtn:focus-visible,.linkbtn:focus-visible,.del:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.blank{border-top:1px dashed var(--line);margin-top:16px;padding-top:14px}
+.blank h3{font-size:15.5px;margin:0 0 4px;color:var(--brand)}
+.blank .r{display:flex;gap:8px;align-items:center;margin-top:8px}
+.blank .r input{width:76px;flex:none;text-align:center}
+.blank .r .btn{flex:1}
+.disc{font-size:12px;color:var(--muted);margin-top:10px}
+.rules{margin:24px 0}
+.rules h2{color:var(--brand);font-size:20px;margin:0 0 10px}
+.rules table{width:100%;border-collapse:collapse;font-size:14.5px}
+.rules th,.rules td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+.rules th{font-size:13px;color:var(--muted);font-weight:500}
+.rules td:first-child{font-weight:700;white-space:nowrap;color:var(--brand-dark)}
+@media (max-width:620px){.rules td:first-child{white-space:normal}}
+.rules ul{margin:10px 0 0;padding-inline-start:20px;font-size:14px;color:var(--muted)}
+footer.site{background:var(--brand-dark);color:#cfe0d6;font-size:13.5px;padding:22px 0;margin-top:30px}
+footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+.busy{position:fixed;inset:0;z-index:40;background:rgba(243,246,241,.97);display:grid;place-items:center;text-align:center;padding:20px}
+.busy b{display:block;font-family:'Frank Ruhl Libre',serif;font-size:24px;color:var(--brand)}
+.busy span{color:var(--muted)}
+.bar{width:min(320px,80vw);height:8px;background:var(--line);border-radius:99px;margin:14px auto 0;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--brand);transition:width .2s}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== עמודי PDF (נבנים מחוץ למסך ומצולמים לעמודי A4) ===== */
+#printReport{position:absolute;top:0;left:0;width:794px;z-index:1;direction:rtl;color:#1B241F;background:#fff;font-family:'Assistant',sans-serif}
+#printReport:empty{display:none}
+.pr-page{width:794px;height:1123px;padding:38px 42px 34px;position:relative;background:#fff;font-size:11pt;line-height:1.4;display:flex;flex-direction:column;overflow:hidden}
+.pr-head{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #2C5742;padding-bottom:8px;margin-bottom:10px}
+.pr-head img{height:54px;width:auto}
+.pr-head .meta{text-align:left;font-size:9.5pt;color:#5E6B62}
+.pr-head .meta b{color:#2C5742;font-size:11pt}
+.pr-title{font-family:'Frank Ruhl Libre',serif;font-size:19pt;color:#2C5742;margin:0 0 2px;line-height:1.25}
+.pr-sub{color:#5E6B62;font-size:10pt;margin:0 0 10px}
+.pr-h{font-size:10.5pt;font-weight:700;color:#2C5742;margin:0 0 4px}
+.pr-info{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 14px;background:#F3F6F1;border-radius:6px;padding:7px 12px;margin-bottom:10px;font-size:10.3pt}
+.pr-info b{display:block;font-size:8.5pt;color:#5E6B62;font-weight:500}
+.pr-info .wide{grid-column:1/-1}
+.pr-tbl{width:100%;border-collapse:collapse;font-size:9.6pt;margin-bottom:8px}
+.pr-tbl th{background:#2C5742;color:#fff;font-weight:600;padding:5px 6px;text-align:right;font-size:9pt;white-space:nowrap}
+.pr-tbl td{padding:4.5px 6px;border-bottom:1px solid #E2E6DE;vertical-align:top}
+.pr-tbl .n{text-align:left;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pr-tbl th.n{direction:rtl}
+.pr-tbl tr.sec td{background:#E8F0EA;font-weight:700;color:#1F3F30;border-bottom:1px solid #2C5742}
+.pr-tbl tr.sub td{font-weight:700;background:#F3F6F1}
+.pr-tbl tr.tot td{font-weight:700;background:#2C5742;color:#fff}
+.pr-tbl td.st{font-size:8.5pt;color:#9a5b12}
+.pr-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.pr-sum div{border:1px solid #E2E6DE;border-radius:6px;padding:6px;text-align:center}
+.pr-sum div.main{background:#2C5742;color:#fff;border-color:#2C5742}
+.pr-sum b{display:block;font-size:14pt;font-variant-numeric:tabular-nums}
+.pr-sum span{font-size:8.8pt}
+.pr-warn{font-size:9.5pt;color:#9a5b12;background:#fdf3e2;border-radius:6px;padding:6px 10px;margin-bottom:6px}
+.pr-decl{font-size:9.8pt;line-height:1.5;border:1px solid #E2E6DE;border-radius:8px;padding:8px 12px;margin-bottom:10px}
+.pr-decl ol{list-style:none;margin:4px 0 0;padding:0}
+.pr-decl li{display:flex;gap:8px}
+.pr-decl li>i{font-style:normal;flex:none;min-width:14px}
+.pr-sign{display:grid;grid-template-columns:1.2fr 1fr .8fr 1.4fr;gap:10px;align-items:end}
+.pr-sign div{border-bottom:1px solid #1B241F;padding-bottom:2px;min-height:44px;display:flex;flex-direction:column;justify-content:flex-end}
+.pr-sign b{font-size:8.5pt;color:#5E6B62;font-weight:500}
+.pr-sign img{max-height:70px;max-width:100%;object-fit:contain;object-position:right bottom}
+.pr-foot{border-top:1px solid #E2E6DE;margin-top:auto;padding-top:6px;font-size:8.8pt;color:#5E6B62;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pr-foot .sg{display:flex;align-items:flex-end;gap:6px}
+.pr-foot .sg img{height:30px;max-width:120px;object-fit:contain}
+.pr-foot .sg span.l{display:inline-block;width:120px;border-bottom:1px solid #1B241F;height:22px}
+/* גיליון ספירה ריק */
+.bl-info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 16px;margin-bottom:12px;font-size:10pt}
+.bl-info div{border-bottom:1px solid #9aa59d;padding-bottom:2px;min-height:34px;display:flex;flex-direction:column;justify-content:flex-end}
+.bl-info b{font-size:8.5pt;color:#5E6B62;font-weight:500}
+.bl-tbl{width:100%;border-collapse:collapse;font-size:9.5pt}
+.bl-tbl th{background:#2C5742;color:#fff;font-weight:600;padding:5px 6px;text-align:right;font-size:9pt;border:1px solid #2C5742}
+.bl-tbl td{border:1px solid #c9d1c7;height:27.5px;padding:0 6px}
+.bl-tbl td.ix{color:#9aa59d;text-align:center;width:28px;font-size:8.5pt}
+.bl-tips{font-size:8.8pt;color:#5E6B62;margin-top:8px;line-height:1.5}
+.bl-sign{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.bl-sign div{border-bottom:1px solid #1B241F;min-height:40px;display:flex;align-items:flex-end;font-size:8.5pt;color:#5E6B62}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>04-6762466 · office@yaar.biz</span>
+  <span>א'–ה' 8:00–17:00 · א.ת. בני יהודה, דרום הגולן</span>
+</div></div>
+
+<header class="site"><div class="wrap">
+  <a class="logo" href="https://www.yaar.biz/" aria-label="יער צפון — דף הבית">
+    <img id="logoImg" src="data:image/jpeg;base64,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" alt="יער צפון">
+  </a>
+  <nav class="main" aria-label="ניווט ראשי">
+    <a href="https://www.yaar.biz/">ראשי</a>
+    <a href="https://www.yaar.biz/#services">שירותים</a>
+    <a class="on" href="https://www.yaar.biz/calculators">מחשבונים</a>
+    <a href="https://www.yaar.biz/#contact">צרו קשר</a>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <span class="eyebrow">דף עזר ללקוחות המשרד · ספירת מלאי לסוף שנת המס</span>
+  <h1>ספירת מלאי — בלי לחץ ובלי טעויות</h1>
+  <p>כל מה שצריך לספירת המלאי במקום אחד: רשימת הכנה לפני הספירה, גיליונות ספירה ריקים להדפסה, רשימת מלאי שמחשבת את השווי בעצמה, הצהרה וחתימה — וקובץ PDF מסודר שמורידים או שולחים ישירות למשרד.</p>
+  <ul class="steps"><li>1 · מתכוננים</li><li>2 · פרטי הספירה</li><li>3 · רשימת המלאי</li><li>4 · הצהרה וחתימה</li><li>הורדה או שליחה כ-PDF</li></ul>
+</div></section>
+
+<main class="wrap">
+<div class="grid">
+
+  <section class="card" aria-labelledby="form-h">
+    <h2 id="form-h">ספירת המלאי</h2>
+    <p class="hint" style="margin:0 0 6px">הנתונים נשמרים אוטומטית בדפדפן שבו אתם עובדים, כך שאפשר לסגור את הדף ולהמשיך מאוחר יותר. שום דבר לא נשלח לשרת עד שאתם בוחרים לשלוח את הקובץ.</p>
+
+    <!-- 1 · מדריך -->
+    <div class="sec first guide" id="guide">
+      <h3><span class="n">1</span>לפני, בזמן ואחרי הספירה</h3>
+      <p class="hint" style="margin:-4px 0 10px">רשימת בדיקה קצרה. אפשר לסמן תוך כדי — ההתקדמות נשמרת.</p>
+      <div id="guideList"></div>
+    </div>
+
+    <!-- 2 · פרטי הספירה -->
+    <div class="sec">
+      <h3><span class="n">2</span>פרטי העסק והספירה</h3>
+      <div class="row">
+        <div class="field"><label for="bizName">שם העסק <span class="req">*</span></label><input id="bizName" type="text" autocomplete="organization"></div>
+        <div class="field"><label for="bizId">ח.פ / מספר עוסק</label><input id="bizId" type="text" inputmode="numeric" autocomplete="off"></div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="countDate">תאריך הספירה <span class="req">*</span></label>
+          <input id="countDate" type="date">
+          <div class="hint">יום המאזן: <b id="yearEndTxt">31.12</b></div>
+        </div>
+        <div class="field">
+          <label for="countPlace">מקום המלאי</label>
+          <input id="countPlace" type="text" placeholder="למשל: מחסן ראשי, א.ת. קצרין">
+          <div class="hint">אם יש כמה מחסנים — ציינו את מקום כל פריט בעמודת ההערות</div>
+        </div>
+      </div>
+      <div id="dateMsg"></div>
+      <div class="row" style="margin-top:12px">
+        <div class="field"><label for="counters">שמות הסופרים <span class="req">*</span></label><input id="counters" type="text" placeholder="למשל: דנה כהן, יוסי לוי"></div>
+        <div class="field"><label for="supervisor">אחראי / מפקח על הספירה</label><input id="supervisor" type="text"></div>
+      </div>
+      <div class="note" style="margin:4px 0 10px"><b>חתך מסמכים</b> — רשמו את המסמך האחרון שהופק או התקבל לפני הספירה. כך נדע בדיוק אילו קניות ומכירות כבר משתקפות בכמויות שספרתם.</div>
+      <div class="row">
+        <div class="field"><label for="lastInDN">תעודת משלוח אחרונה שהתקבלה מספק</label><input id="lastInDN" type="text" placeholder="מספר ושם הספק"></div>
+        <div class="field"><label for="lastOutDN">תעודת משלוח אחרונה שיצאה ללקוח</label><input id="lastOutDN" type="text" placeholder="מספר"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="lastSaleInv">חשבונית מכירה אחרונה</label><input id="lastSaleInv" type="text" placeholder="מספר"></div>
+        <div class="field"><label for="lastBuyInv">חשבונית ספק אחרונה שנרשמה</label><input id="lastBuyInv" type="text" placeholder="מספר ושם הספק"></div>
+      </div>
+      <div class="field">
+        <label for="notes">הערות כלליות</label>
+        <textarea id="notes" rows="2" placeholder="למשל: סחורה שהוזמנה ב-29.12 והגיעה ב-2.1; מלאי שהושמד במהלך השנה; שיטת חישוב העלות"></textarea>
+      </div>
+    </div>
+
+    <!-- 3 · רשימת המלאי -->
+    <div class="sec" id="invSec">
+      <h3><span class="n">3</span>רשימת המלאי</h3>
+      <p class="hint" style="margin:-4px 0 10px">שורה לכל פריט. <b>עלות ליחידה</b> = מחיר הקנייה <b>לפני מע"מ</b>, כולל הובלה ומכס ובניכוי הנחות — לא מחיר המכירה. לפריט פגום, מיושן או במחזור איטי אפשר לרשום <b>שווי מימוש</b> (כמה אפשר לקבל עליו היום); השווי יחושב לפי הנמוך מביניהם. Enter בשדה הכמות עובר לשורה הבאה.</p>
+      <div class="toolbar">
+        <button type="button" class="tbtn pri" id="addRow"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>הוספת שורה</button>
+        <button type="button" class="tbtn" id="add10"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>10 שורות</button>
+        <button type="button" class="tbtn" id="pasteBtn"><svg viewBox="0 0 24 24"><path d="M19 2h-4.2A3 3 0 0 0 12 0a3 3 0 0 0-2.8 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zm-7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 18H5V4h2v3h10V4h2v16z"/></svg>הדבקה מאקסל</button>
+        <label class="tbtn" style="margin:0"><svg viewBox="0 0 24 24"><path d="M19 13v6H5v-6H3v6a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-6h-2zM11 4.8 7.4 8.4 6 7l6-6 6 6-1.4 1.4L13 4.8V16h-2V4.8z"/></svg>ייבוא קובץ CSV<input type="file" id="csvIn" accept=".csv,text/csv,.txt" class="hidden"></label>
+        <button type="button" class="tbtn" id="csvOut"><svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>ייצוא לאקסל</button>
+        <button type="button" class="tbtn" id="clearAll" style="margin-inline-start:auto"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>ניקוי הרשימה</button>
+      </div>
+      <div class="tscroll">
+        <table class="inv" id="invTbl">
+          <thead><tr>
+            <th>#</th><th style="width:110px">מק"ט</th><th style="min-width:200px">תיאור הפריט</th><th style="width:96px">יחידה</th>
+            <th style="width:90px">כמות</th><th style="width:110px">עלות ליח' ₪</th><th style="width:150px">סוג</th><th style="width:118px">מצב</th>
+            <th style="width:104px">שווי מימוש ליח'</th><th style="width:104px">שווי ₪</th><th style="min-width:120px">הערות / מיקום</th><th></th>
+          </tr></thead>
+          <tbody id="invBody"></tbody>
+          <tfoot><tr><td colspan="4">סה"כ שווי מלאי (בבעלות העסק)</td><td class="num" id="ftQty"></td><td colspan="4"></td><td class="num" id="ftVal" style="text-align:left;direction:ltr"></td><td colspan="2"></td></tr></tfoot>
+        </table>
+      </div>
+      <div class="legend">
+        <span><i style="background:#fff7ec"></i>פגום / מיושן / איטי</span>
+        <span><i style="background:#f4f1fb"></i>של אחרים — נרשם בנפרד, לא נכלל בשווי</span>
+      </div>
+      <div id="listWarn"></div>
+    </div>
+
+    <!-- 4 · הצהרה -->
+    <div class="sec" id="declSec">
+      <h3><span class="n">4</span>הצהרה וחתימה</h3>
+      <div class="row">
+        <div class="field"><label for="signName">שם החותם <span class="req">*</span></label><input id="signName" type="text" autocomplete="name"></div>
+        <div class="field"><label for="signRole">תפקיד</label><input id="signRole" type="text" placeholder="בעל העסק / מנהל / אחראי מחסן"></div>
+      </div>
+      <div class="decl" id="declText"></div>
+      <label class="check"><input type="checkbox" id="agree"> קראתי ואני מאשר/ת את ההצהרה</label>
+      <label id="sigLbl">חתימה <span class="req">*</span></label>
+      <div class="sigwrap" id="sigWrap">
+        <canvas id="sig" aria-labelledby="sigLbl"></canvas>
+        <div class="sigline"></div>
+        <div class="ph" id="sigPh">חתמו כאן בעכבר או באצבע</div>
+      </div>
+      <div class="sigbar"><span id="sigDate"></span><button type="button" class="linkbtn" id="sigClear">ניקוי חתימה</button></div>
+    </div>
+  </section>
+
+  <aside class="card results" aria-live="polite" aria-labelledby="res-h">
+    <h2 id="res-h">סיכום המלאי</h2>
+    <div class="big">
+      <div class="lbl">שווי המלאי</div>
+      <div class="val" id="totVal">₪0</div>
+      <div class="sub" id="totSub">0 פריטים</div>
+    </div>
+    <table class="sumtbl" id="sumTbl"></table>
+    <ul class="status" id="status"></ul>
+    <div class="btns">
+      <button class="btn btn-pdf" id="btnPdf" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>הורדת רשימת המלאי ל-PDF</button>
+      <button class="btn btn-share" id="btnShare" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16a3 3 0 0 0-2.4 1.2l-6.7-3.4a3 3 0 0 0 0-1.6l6.7-3.4A3 3 0 1 0 15 7l-6.7 3.4a3 3 0 1 0 0 3.2L15 17a3 3 0 1 0 3-1z"/></svg>שליחה למשרד כ-PDF</button>
+    </div>
+    <div id="pdfMsg" aria-live="polite"></div>
+    <div class="blank">
+      <h3>סופרים על נייר?</h3>
+      <div class="hint" style="margin:0">גיליונות ספירה ממוספרים להדפסה, עם שם העסק ותאריך הספירה. אחרי הספירה מקלידים את הכמויות לרשימה.</div>
+      <div class="r">
+        <input id="blankN" type="number" min="1" max="30" value="5" aria-label="מספר גיליונות">
+        <button class="btn btn-ghost" id="btnBlank" type="button">הורדת גיליונות ריקים</button>
+      </div>
+    </div>
+    <p class="disc">דף העזר הוא כלי עזר כללי ואינו מהווה ייעוץ מס. שווי המלאי הסופי לדוחות נקבע במשרד לאחר בדיקה.</p>
+  </aside>
+</div>
+
+<section class="card rules" aria-labelledby="rules-h">
+  <h2 id="rules-h">מה חשוב לדעת — הוראות ניהול פנקסים</h2>
+  <table>
+    <thead><tr><th>נושא</th><th>מה נדרש</th></tr></thead>
+    <tbody>
+      <tr><td>מועד הספירה</td><td>ביום האחרון של שנת המס. מותר לספור עד 10 ימים לפני או אחרי, ולהתאים את הכמויות לפי הקניות והמכירות שבין יום הספירה ליום המאזן.</td></tr>
+      <tr><td>ספירה רחוקה יותר</td><td>ספירה עד כחודש לפני או אחרי סוף השנה מחייבת הודעה מראש לפקיד השומה. רוצים לספור במועד כזה? פנו אלינו לפני הספירה.</td></tr>
+      <tr><td>מה רושמים</td><td>גיליונות ממוספרים ברצף; תאריך ומקום הספירה; תיאור כל פריט, יחידת המידה, הכמות, העלות ושווי השוק; סיווג פריטים מיושנים, פגומים, במחזור איטי ופסולת; שמות הסופרים — וחתימתם על כל גיליון.</td></tr>
+      <tr><td>סחורה של אחרים</td><td>סחורה שאינה שלכם ונמצאת אצלכם (בקונסיגנציה, לתיקון, ממתינה לאיסוף) — נרשמת ברשימה נפרדת ואינה נכללת בשווי.</td></tr>
+      <tr><td>סחורה שלכם אצל אחרים</td><td>אצל קבלן משנה, במחסן חיצוני, בקונסיגנציה אצל לקוח — נרשמת ברשימה נפרדת ונכללת בשווי. מומלץ לקבל אישור כמויות בכתב מהמחזיק.</td></tr>
+      <tr><td>השמדת מלאי</td><td>מתכננים להשמיד סחורה פגומה או שפג תוקפה? יש להודיע לפקיד השומה 30 יום לפני ההשמדה — דברו איתנו קודם.</td></tr>
+      <tr><td>שמירת המסמכים</td><td>את גיליונות הספירה המקוריים (גם אלו שנכתבו ביד) שומרים לפחות 7 שנים.</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li>שווי המלאי נקבע לפי העלות או שווי השוק — הנמוך מביניהם. שיטת חישוב העלות (למשל FIFO או ממוצע) צריכה להיות עקבית משנה לשנה.</li>
+    <li>עסק שמנהל מלאי תמידי ונפקד לפחות פעם בשנה, והודיע על כך מראש בכתב, פטור מחלק מהדרישות — אם זה המצב אצלכם, עדכנו אותנו.</li>
+    <li>יש שאלה לפני הספירה? התקשרו אלינו: 04-6762466.</li>
+  </ul>
+</section>
+</main>
+
+<footer class="site"><div class="wrap">
+  <span><b>יער צפון</b> · הנהלת חשבונות וראיית חשבון</span>
+  <span>04-6762466 · office@yaar.biz · א.ת. בני יהודה, מתחם האבזלת</span>
+</div></footer>
+
+<div class="modal hidden" id="pasteModal" role="dialog" aria-modal="true" aria-labelledby="pasteH">
+  <div class="box">
+    <h3 id="pasteH">הדבקה מאקסל</h3>
+    <p class="hint" style="margin:0 0 8px">סמנו באקסל את השורות (בלי שורת הכותרות) והדביקו כאן. סדר העמודות: <b>מק"ט · תיאור · יחידה · כמות · עלות ליחידה</b>. עמודה שאין לכם — השאירו ריקה באקסל.</p>
+    <textarea id="pasteArea" placeholder="1001	ברגים 4 מ&quot;מ	קרטון	12	45.50"></textarea>
+    <div class="hint" id="pastePrev"></div>
+    <div class="acts">
+      <button type="button" class="tbtn pri" id="pasteOk">הוספה לרשימה</button>
+      <button type="button" class="tbtn" id="pasteCancel">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<section id="printReport"></section>
+<div class="busy hidden" id="busy" role="status"><div><b id="busyTitle">מכין את קובץ ה-PDF…</b><span id="busyTxt">רגע אחד</span><div class="bar"><div id="busyBar"></div></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val = id => $(id).value.trim();
+const fIls = v => "₪" + (Math.round(v * 100) / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fIls0 = v => "₪" + Math.round(v).toLocaleString("en-US");
+const fNum = v => (Math.round(v * 1000) / 1000).toLocaleString("en-US", { maximumFractionDigits: 3 });
+const pNum = s => { const v = parseFloat(String(s ?? "").replace(/[₪,\s]/g, "")); return isFinite(v) ? v : 0; };
+const STORE = "yaar-inventory-count-v1";
+
+/* ===== מדריך ===== */
+const GUIDE = [
+  { k:"before", t:"לפני הספירה", ic:'<path d="M19 3h-1V1h-2v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm0 16H5V8h14v11z"/>', items:[
+    ["קבעו יום ושעה לספירה", "רצוי ב-31.12, או עד 10 ימים לפני או אחרי. ספירה רחוקה יותר — רק אחרי שמדברים איתנו."],
+    ["סדרו את המחסן לפי אזורים", "מדפים ואזורים מסומנים, פריטים זהים במקום אחד, אריזות פתוחות מרוכזות."],
+    ["הפרידו את מה שלא נספר רגיל", "סחורה של אחרים, החזרות מלקוחות, פריטים פגומים או שפג תוקפם — כל אחד בפינה משלו, עם שלט."],
+    ["עצרו תנועות סחורה בזמן הספירה", "לא מקבלים ולא שולחים סחורה בזמן שסופרים. אם אין ברירה — רושמים בצד מה נכנס ומה יצא."],
+    ["רשמו את המסמכים האחרונים", "תעודת משלוח וחשבונית אחרונות — בכניסה וביציאה (סעיף 2 בדף). זה חתך הספירה."],
+    ["הכינו גיליונות וצוותים", "גיליונות ממוספרים (אפשר להוריד מכאן), עטים, מדבקות \"נספר\". צוות של שניים: אחד סופר ואחד רושם."],
+    ["אספו את המלאי שלכם שנמצא אצל אחרים", "אצל קבלן משנה, במחסן חיצוני או אצל לקוח — בקשו מהמחזיק אישור כמויות בכתב ליום הספירה."]
+  ]},
+  { k:"during", t:"בזמן הספירה", ic:'<path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/>', items:[
+    ["סופרים בפועל — לא מעתיקים מהמערכת", "הכמות היא מה שרואים על המדף. אם יש פער מהמערכת — רושמים את מה שנספר."],
+    ["כל פריט נספר פעם אחת", "מדביקים \"נספר\" על מדף או משטח שסיימו, כדי שלא ייספר פעמיים או יידלג."],
+    ["יחידת מידה ברורה לכל פריט", "יחידות, ק\"ג, מטר, קרטון — ומקפידים שהעלות שתירשם תהיה לאותה יחידה בדיוק."],
+    ["אריזות פתוחות נספרות לפי יחידות", "קרטון חסר אינו קרטון שלם. מה שבתוך האריזה נספר לפי מה שבאמת נמצא בה."],
+    ["מסמנים פגום, מיושן או איטי", "פריט שכמעט לא נמכר, שפג תוקפו או שניזוק — מסמנים במצב. ייתכן שיוערך בשווי נמוך מהעלות."],
+    ["תיקון בקו — לא בטיפקס", "בגיליון ידני מוחקים בקו אחד, כותבים את הנכון לידו וחותמים ליד התיקון."],
+    ["בדיקה חוזרת אקראית", "בסוף כל אזור — סופר נוסף בודק כמה פריטים יקרים או נפוצים, כדי לתפוס טעויות."]
+  ]},
+  { k:"after", t:"אחרי הספירה", ic:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/>', items:[
+    ["הסופרים חותמים על כל גיליון", "גם על הגיליונות הידניים וגם על הרשימה הסופית."],
+    ["מעדכנים עלות לכל פריט", "מחיר הקנייה האחרון לפני מע\"מ, בניכוי הנחות, כולל הובלה ומכס. לא מחיר המכירה ללקוח."],
+    ["בודקים פריטים חריגים", "כמות גבוהה או נמוכה מהרגיל, עלות של 0, יחידת מידה שלא מתאימה למחיר."],
+    ["רושמים תנועות בין הספירה ל-31.12", "ספרתם לפני או אחרי יום המאזן? צרפו רשימה של מה שנכנס ויצא באותם ימים — נבצע את ההתאמה."],
+    ["שולחים למשרד ושומרים את המקור", "מורידים את ה-PDF מהדף ושולחים אלינו. את הגיליונות המקוריים שומרים לפחות 7 שנים."]
+  ]}
+];
+let guideDone = {};
+function renderGuide(){
+  $("guideList").innerHTML = GUIDE.map((g, gi) => {
+    const done = g.items.filter((_, i) => guideDone[g.k + i]).length;
+    return `<details ${gi === 0 ? "open" : ""} data-g="${g.k}"><summary><span class="ic"><svg viewBox="0 0 24 24">${g.ic}</svg></span>${g.t}<span class="cnt ${done === g.items.length ? "done" : ""}">${done}/${g.items.length}</span></summary>
+      <ul>${g.items.map((it, i) => `<li><label class="chk"><input type="checkbox" data-gk="${g.k + i}" ${guideDone[g.k + i] ? "checked" : ""}><span><b>${esc(it[0])}</b><small>${esc(it[1])}</small></span></label></li>`).join("")}</ul></details>`;
+  }).join("");
+}
+$("guideList").addEventListener("change", e => {
+  const k = e.target.dataset.gk; if (!k) return;
+  guideDone[k] = e.target.checked;
+  const d = e.target.closest("details"), g = GUIDE.find(x => x.k === d.dataset.g);
+  const done = g.items.filter((_, i) => guideDone[g.k + i]).length, c = d.querySelector(".cnt");
+  c.textContent = `${done}/${g.items.length}`; c.classList.toggle("done", done === g.items.length);
+  save();
+});
+
+/* ===== תאריך ===== */
+const now = new Date();
+const yearEnd = (() => { const y = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear(); return new Date(Date.UTC(y, 11, 31)); })();
+const fD = d => `${d.getUTCDate()}.${d.getUTCMonth() + 1}.${d.getUTCFullYear()}`;
+$("yearEndTxt").textContent = fD(yearEnd);
+function countDate(){ const v = $("countDate").value; if (!v) return null; const [y, m, d] = v.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); }
+function dateInfo(){
+  const d = countDate(); if (!d) return { d:null, diff:null, msg:null };
+  const diff = Math.round((d - yearEnd) / 86400000), ad = Math.abs(diff);
+  let msg = null, cls = "note";
+  if (diff === 0) msg = `✓ הספירה ביום המאזן — ${fD(yearEnd)}.`;
+  else if (ad <= 10) msg = `הספירה ${ad} ימים ${diff < 0 ? "לפני" : "אחרי"} יום המאזן — בטווח המותר. צרפו רשימה של הסחורה שנכנסה ויצאה ${diff < 0 ? `מיום הספירה ועד ${fD(yearEnd)}` : `מ-1.1 ועד יום הספירה`}, כדי שנתאים את הכמויות ליום המאזן.`;
+  else if (ad <= 31) { msg = `הספירה ${ad} ימים ${diff < 0 ? "לפני" : "אחרי"} יום המאזן. ספירה במועד כזה מחייבת הודעה מראש לפקיד השומה — דברו איתנו לפני הספירה.`; cls = "warn"; }
+  else { msg = `תאריך הספירה רחוק ביותר מחודש מיום המאזן (${fD(yearEnd)}). בדקו את התאריך, או צרו קשר עם המשרד.`; cls = "warn"; }
+  return { d, diff, msg, cls };
+}
+
+/* ===== רשימת המלאי ===== */
+const UNITS = ["יח'","ק\"ג","גרם","ליטר","מטר","מ\"ר","קרטון","חבילה","משטח","זוג","סט"];
+const TYPES = [
+  { v:"own", t:"במלאי העסק", pr:"מלאי בעסק" },
+  { v:"third", t:"שלנו — אצל צד ג'", pr:"מלאי של העסק אצל צד ג'" },
+  { v:"transit", t:"בדרך (שולם, טרם הגיע)", pr:"סחורה בדרך" },
+  { v:"others", t:"של אחרים — אצלנו", pr:"טובין של אחרים הנמצאים בעסק (לא נכללים בשווי)" }
+];
+const STAT = [{ v:"ok", t:"תקין" }, { v:"slow", t:"מחזור איטי" }, { v:"bad", t:"פגום" }, { v:"old", t:"מיושן / פג תוקף" }];
+let rows = [], rid = 0;
+const newRow = (o = {}) => ({ id: ++rid, sku:"", desc:"", unit:"יח'", qty:"", cost:"", type:"own", stat:"ok", mkt:"", note:"", ...o });
+function rowVal(r){
+  const q = pNum(r.qty), c = pNum(r.cost), m = String(r.mkt).trim() === "" ? null : pNum(r.mkt);
+  const unit = m !== null && r.stat !== "ok" ? Math.min(c, m) : c;
+  return { q, c, unit, v: q * unit, written: m !== null && r.stat !== "ok" && m < c };
+}
+const opts = (list, cur) => list.map(x => `<option value="${esc(x.v ?? x)}" ${(x.v ?? x) === cur ? "selected" : ""}>${esc(x.t ?? x)}</option>`).join("");
+function rowHtml(r, i){
+  const unitList = UNITS.includes(r.unit) ? UNITS : [...UNITS, r.unit];
+  return `<tr data-id="${r.id}" class="${r.type === "others" ? "other" : r.stat !== "ok" ? "bad" : ""}">
+    <td class="ix">${i + 1}</td>
+    <td><input data-f="sku" value="${esc(r.sku)}" aria-label="מק&quot;ט"></td>
+    <td><input data-f="desc" value="${esc(r.desc)}" aria-label="תיאור הפריט"></td>
+    <td><select data-f="unit" aria-label="יחידת מידה">${opts(unitList, r.unit)}</select></td>
+    <td><input data-f="qty" class="num" inputmode="decimal" value="${esc(r.qty)}" aria-label="כמות"></td>
+    <td><input data-f="cost" class="num" inputmode="decimal" value="${esc(r.cost)}" aria-label="עלות ליחידה"></td>
+    <td><select data-f="type" aria-label="סוג">${opts(TYPES, r.type)}</select></td>
+    <td><select data-f="stat" aria-label="מצב">${opts(STAT, r.stat)}</select></td>
+    <td><input data-f="mkt" class="num" inputmode="decimal" value="${esc(r.mkt)}" aria-label="שווי מימוש ליחידה" ${r.stat === "ok" ? 'disabled placeholder="—"' : ""}></td>
+    <td class="tot"></td>
+    <td><input data-f="note" value="${esc(r.note)}" aria-label="הערות"></td>
+    <td><button type="button" class="del" aria-label="מחיקת שורה"><svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button></td>
+  </tr>`;
+}
+function renderRows(){
+  $("invBody").innerHTML = rows.length ? rows.map(rowHtml).join("") : `<tr><td colspan="12" class="empty">הרשימה ריקה — לחצו "הוספת שורה" או הדביקו מאקסל</td></tr>`;
+  rows.forEach(updRowCell);
+  calc();
+}
+function updRowCell(r){
+  const tr = $("invBody").querySelector(`tr[data-id="${r.id}"]`); if (!tr) return;
+  const v = rowVal(r), cell = tr.querySelector(".tot");
+  cell.innerHTML = r.type === "others" ? `<small style="color:var(--muted)">לא נכלל</small>` : (v.q || v.c ? fIls(v.v) : "") + (v.written ? `<small>לפי שווי מימוש</small>` : "");
+  tr.className = r.type === "others" ? "other" : r.stat !== "ok" ? "bad" : "";
+  const mk = tr.querySelector('[data-f="mkt"]'); mk.disabled = r.stat === "ok"; mk.placeholder = r.stat === "ok" ? "—" : "";
+}
+$("invBody").addEventListener("input", e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const r = rows.find(x => x.id === +e.target.closest("tr").dataset.id);
+  r[f] = e.target.value; updRowCell(r); calc(); save();
+});
+$("invBody").addEventListener("change", e => { if (e.target.tagName === "SELECT") e.target.dispatchEvent(new Event("input", { bubbles: true })); });
+$("invBody").addEventListener("click", e => {
+  const b = e.target.closest(".del"); if (!b) return;
+  const id = +b.closest("tr").dataset.id; rows = rows.filter(x => x.id !== id);
+  renderRows(); save();
+});
+$("invBody").addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
+  e.preventDefault();
+  const f = e.target.dataset.f, tr = e.target.closest("tr"), i = rows.findIndex(x => x.id === +tr.dataset.id);
+  if (i === rows.length - 1){ rows.push(newRow({ unit: rows[i].unit, type: rows[i].type })); renderRows(); }
+  const next = $("invBody").querySelector(`tr[data-id="${rows[i + 1].id}"] [data-f="${f === "qty" || f === "cost" ? f : "desc"}"]`);
+  next && next.focus();
+});
+function addRows(n){
+  const last = rows[rows.length - 1];
+  for (let k = 0; k < n; k++) rows.push(newRow(last ? { unit: last.unit, type: last.type } : {}));
+  renderRows(); save();
+  const tr = $("invBody").querySelector(`tr[data-id="${rows[rows.length - n].id}"] [data-f="${rows.length - n === 0 ? "sku" : "desc"}"]`);
+  tr && tr.focus();
+}
+$("addRow").addEventListener("click", () => addRows(1));
+$("add10").addEventListener("click", () => addRows(10));
+$("clearAll").addEventListener("click", () => {
+  if (!rows.length) return;
+  if (!confirmInline()) return;
+  rows = []; renderRows(); save(); toast("הרשימה נוקתה");
+});
+let clearArm = 0;
+function confirmInline(){
+  const b = $("clearAll");
+  if (Date.now() - clearArm < 3000){ clearArm = 0; b.lastChild.textContent = "ניקוי הרשימה"; return true; }
+  clearArm = Date.now(); b.lastChild.textContent = "לחצו שוב לאישור";
+  setTimeout(() => { if (clearArm && Date.now() - clearArm >= 3000){ clearArm = 0; b.lastChild.textContent = "ניקוי הרשימה"; } }, 3100);
+  return false;
+}
+
+/* ===== הדבקה ויבוא/יצוא ===== */
+function parseLines(text, sep){
+  const out = [];
+  text.split(/\r?\n/).forEach(ln => {
+    if (!ln.trim()) return;
+    let c;
+    if (sep === ","){ c = []; let cur = "", q = false; for (let i = 0; i < ln.length; i++){ const ch = ln[i]; if (q){ if (ch === '"' && ln[i+1] === '"'){ cur += '"'; i++; } else if (ch === '"') q = false; else cur += ch; } else if (ch === '"') q = true; else if (ch === ","){ c.push(cur); cur = ""; } else cur += ch; } c.push(cur); }
+    else c = ln.split("\t");
+    c = c.map(s => s.trim());
+    if (c.every(s => !s)) return;
+    out.push(c);
+  });
+  return out;
+}
+const isHeader = c => /מק"?ט|תיאור|כמות|sku|desc/i.test(c.join(" "));
+function cellsToRow(c){
+  // מק"ט · תיאור · יחידה · כמות · עלות · [סוג · מצב · שווי מימוש · הערות] (כמו בקובץ הייצוא)
+  const tFind = s => (TYPES.find(t => t.t === s || t.v === s) || {}).v;
+  const sFind = s => (STAT.find(t => t.t === s || t.v === s) || {}).v;
+  return newRow({ sku: c[0] || "", desc: c[1] || "", unit: c[2] || "יח'", qty: c[3] ? String(pNum(c[3]) || c[3]) : "", cost: c[4] ? String(pNum(c[4])) : "",
+    type: tFind(c[5]) || "own", stat: sFind(c[6]) || "ok", mkt: c[7] ? String(pNum(c[7])) : "", note: c[8] || "" });
+}
+function addParsed(list){
+  if (list.length && isHeader(list[0])) list.shift();
+  const fresh = list.map(cellsToRow);
+  rows = rows.filter(r => r.sku || r.desc || r.qty || r.cost).concat(fresh);
+  renderRows(); save();
+  toast(`נוספו ${fresh.length} פריטים`);
+}
+$("pasteBtn").addEventListener("click", () => { $("pasteModal").classList.remove("hidden"); $("pasteArea").value = ""; $("pastePrev").textContent = ""; $("pasteArea").focus(); });
+$("pasteCancel").addEventListener("click", () => $("pasteModal").classList.add("hidden"));
+$("pasteModal").addEventListener("click", e => { if (e.target.id === "pasteModal") $("pasteModal").classList.add("hidden"); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("pasteModal").classList.add("hidden"); });
+$("pasteArea").addEventListener("input", () => {
+  const l = parseLines($("pasteArea").value, $("pasteArea").value.includes("\t") ? "\t" : ",");
+  const n = l.length && isHeader(l[0]) ? l.length - 1 : l.length;
+  $("pastePrev").textContent = n ? `${n} שורות יתווספו לרשימה` : "";
+});
+$("pasteOk").addEventListener("click", () => {
+  const t = $("pasteArea").value;
+  addParsed(parseLines(t, t.includes("\t") ? "\t" : ","));
+  $("pasteModal").classList.add("hidden");
+});
+$("csvIn").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const buf = await f.arrayBuffer();
+  let t = new TextDecoder("utf-8").decode(buf);
+  if (t.includes("\uFFFD")) { try { t = new TextDecoder("windows-1255").decode(buf); } catch (er) {} }
+  t = t.replace(/^\uFEFF/, "");
+  addParsed(parseLines(t, t.split("\n")[0].includes("\t") ? "\t" : ","));
+  e.target.value = "";
+});
+$("csvOut").addEventListener("click", async () => {
+  const q = s => `"${String(s ?? "").replace(/"/g, '""')}"`;
+  const head = ["מק\"ט","תיאור","יחידה","כמות","עלות ליחידה","סוג","מצב","שווי מימוש ליחידה","הערות","שווי"];
+  const lines = [head.map(q).join(",")].concat(rows.filter(r => r.sku || r.desc || r.qty).map(r => {
+    const v = rowVal(r);
+    return [r.sku, r.desc, r.unit, r.qty, r.cost, TYPES.find(t => t.v === r.type).t, STAT.find(s => s.v === r.stat).t, r.mkt, r.note, r.type === "others" ? "" : v.v.toFixed(2)].map(q).join(",");
+  }));
+  const name = `רשימת מלאי - ${val("bizName").replace(/[\\/:*?"<>|]/g, "") || "העסק"} - ${fD(yearEnd)}.csv`;
+  const r = await saveFile(new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv" }), name);
+  if (r === "saved") toast("הקובץ נשמר — נפתח באקסל");
+});
+
+/* ===== חישוב וסיכום ===== */
+let last = null;
+function calc(){
+  const used = rows.filter(r => r.sku || r.desc || pNum(r.qty) || pNum(r.cost));
+  const by = {}; TYPES.forEach(t => by[t.v] = { n:0, v:0 });
+  let badV = 0, badN = 0, writeDown = 0, zeroCost = 0, noQty = 0, noDesc = 0;
+  used.forEach(r => {
+    const v = rowVal(r);
+    by[r.type].n++; if (r.type !== "others") by[r.type].v += v.v;
+    if (r.type !== "others" && r.stat !== "ok"){ badN++; badV += v.v; writeDown += v.q * (v.c - v.unit); }
+    if (r.type !== "others" && v.q && !v.c) zeroCost++;
+    if (!v.q) noQty++;
+    if (!r.desc) noDesc++;
+  });
+  const total = by.own.v + by.third.v + by.transit.v;
+  const qtyAll = used.filter(r => r.type !== "others").reduce((s, r) => s + pNum(r.qty), 0);
+  $("ftVal").textContent = fIls(total); $("ftQty").textContent = qtyAll ? fNum(qtyAll) : "";
+  $("totVal").textContent = fIls0(total);
+  $("totSub").textContent = `${used.length} פריטים ברשימה`;
+  $("sumTbl").innerHTML = TYPES.map(t => `<tr class="${t.v === "others" ? "mut" : ""}"><td>${t.t}${by[t.v].n ? ` (${by[t.v].n})` : ""}</td><td class="n">${t.v === "others" ? "לא נכלל" : fIls0(by[t.v].v)}</td></tr>`).join("")
+    + (badN ? `<tr><td>מתוכם פגום / מיושן / איטי (${badN})</td><td class="n">${fIls0(badV)}</td></tr>` : "")
+    + (writeDown > 0.005 ? `<tr class="mut"><td>הפחתה לשווי מימוש</td><td class="n">${fIls0(writeDown)}</td></tr>` : "");
+  const w = [];
+  if (zeroCost) w.push(`ל-${zeroCost} פריטים יש כמות אבל אין עלות — השווי שלהם נחשב 0.`);
+  if (noQty) w.push(`ב-${noQty} שורות אין כמות.`);
+  if (noDesc) w.push(`ב-${noDesc} שורות אין תיאור פריט.`);
+  $("listWarn").innerHTML = w.map(x => `<div class="warn">${esc(x)}</div>`).join("");
+  const di = dateInfo();
+  $("dateMsg").innerHTML = di.msg ? `<div class="${di.cls}">${esc(di.msg)}</div>` : "";
+  last = { used, by, total, badN, badV, writeDown, warns: w, di, qtyAll };
+  renderDecl(); renderStatus();
+}
+function checks(){
+  return [
+    ["פרטי העסק", !!val("bizName")],
+    ["תאריך הספירה", !!countDate()],
+    ["שמות הסופרים", !!val("counters")],
+    [`רשימת המלאי${last && last.used.length ? ` (${last.used.length})` : ""}`, !!(last && last.used.some(r => pNum(r.qty) > 0))],
+    ["אישור ההצהרה", $("agree").checked],
+    ["חתימה", hasInk]
+  ];
+}
+function renderStatus(){ $("status").innerHTML = checks().map(c => `<li class="${c[1] ? "ok" : ""}"><i>${c[1] ? "✓" : ""}</i>${esc(c[0])}</li>`).join(""); }
+
+/* ===== הצהרה ===== */
+const todayStr = now.toLocaleDateString("he-IL");
+$("sigDate").textContent = "תאריך החתימה: " + todayStr;
+function declHtml(){
+  const name = val("signName") || "____________", biz = val("bizName") || "____________";
+  const d = countDate(), dStr = d ? fD(d) : "________";
+  return `<p style="margin:0">אני הח"מ, <b>${esc(name)}</b>${val("signRole") ? `, ${esc(val("signRole"))}` : ""}, מטעם <b>${esc(biz)}</b>${val("bizId") ? ` (ח.פ / ע.מ ${esc(val("bizId"))})` : ""}, מצהיר/ה בזאת כי:</p>
+  <ol>
+    <li><i>1.</i><span>רשימת המלאי נערכה על סמך ספירה בפועל שבוצעה בתאריך ${dStr}${val("countPlace") ? ` ב${esc(val("countPlace"))}` : ""}, והכמויות הרשומות בה הן הכמויות שנספרו.</span></li>
+    <li><i>2.</i><span>הרשימה כוללת את כל הטובין שבבעלות העסק — גם אלו הנמצאים אצל אחרים או בדרך — וטובין של אחרים הנמצאים בעסק נרשמו בנפרד ולא נכללו בשווי.</span></li>
+    <li><i>3.</i><span>העלויות הרשומות הן עלות הרכישה בפועל, ללא מע"מ, ופריטים פגומים, מיושנים או במחזור איטי סומנו ככאלה.</span></li>
+    <li><i>4.</i><span>ידוע לי שגיליונות הספירה המקוריים ישמשו כאסמכתא, ואני מתחייב/ת לשמור אותם ולהציגם לפי דרישה.</span></li>
+  </ol>`;
+}
+function renderDecl(){ $("declText").innerHTML = declHtml(); }
+
+/* ===== חתימה ===== */
+const sig = $("sig"), sctx = sig.getContext("2d");
+let hasInk = false, drawing = false, lastPt = null;
+function sizeSig(){
+  const r = sig.getBoundingClientRect(), dpr = Math.max(1, window.devicePixelRatio || 1);
+  if (!r.width) return;
+  const keep = hasInk ? sig.toDataURL() : null;
+  sig.width = Math.round(r.width * dpr); sig.height = Math.round(r.height * dpr);
+  sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  sctx.lineWidth = 2.4; sctx.lineCap = "round"; sctx.lineJoin = "round"; sctx.strokeStyle = "#13233f";
+  if (keep){ const im = new Image(); im.onload = () => sctx.drawImage(im, 0, 0, r.width, r.height); im.src = keep; }
+}
+new ResizeObserver(() => sizeSig()).observe(sig);
+const pt = e => { const r = sig.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+sig.addEventListener("pointerdown", e => { drawing = true; lastPt = pt(e); sig.setPointerCapture(e.pointerId); sctx.beginPath(); sctx.arc(lastPt.x, lastPt.y, 1.1, 0, Math.PI*2); sctx.fillStyle = "#13233f"; sctx.fill(); e.preventDefault(); });
+sig.addEventListener("pointermove", e => {
+  if (!drawing) return;
+  const p2 = pt(e);
+  sctx.beginPath(); sctx.moveTo(lastPt.x, lastPt.y); sctx.lineTo(p2.x, p2.y); sctx.stroke();
+  lastPt = p2;
+  if (!hasInk){ hasInk = true; $("sigPh").classList.add("hidden"); $("sigWrap").classList.remove("miss"); renderStatus(); }
+});
+["pointerup","pointercancel","pointerleave"].forEach(ev => sig.addEventListener(ev, () => { drawing = false; }));
+$("sigClear").addEventListener("click", () => { sctx.clearRect(0, 0, sig.width, sig.height); hasInk = false; $("sigPh").classList.remove("hidden"); renderStatus(); });
+function sigImage(){
+  const w = sig.width, h = sig.height, d = sctx.getImageData(0, 0, w, h).data;
+  let x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) if (d[(y*w + x)*4 + 3] > 20){ if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  if (x1 <= x0) return sig.toDataURL("image/png");
+  const m = 8, c = document.createElement("canvas");
+  c.width = x1 - x0 + m*2; c.height = y1 - y0 + m*2;
+  c.getContext("2d").drawImage(sig, x0 - m, y0 - m, c.width, c.height, 0, 0, c.width, c.height);
+  return c.toDataURL("image/png");
+}
+$("agree").addEventListener("change", () => { renderStatus(); save(); });
+
+/* ===== שמירה בדפדפן ===== */
+const FIELDS = ["bizName","bizId","countDate","countPlace","counters","supervisor","lastInDN","lastOutDN","lastSaleInv","lastBuyInv","notes","signName","signRole"];
+let saveT = null;
+const hot = window.claude && window.claude.hot;
+const stateObj = () => ({ f: Object.fromEntries(FIELDS.map(k => [k, $(k).value])), rows: rows.map(({ id, ...r }) => r), guide: guideDone, agree: $("agree").checked });
+try { hot && hot.snapshot && hot.snapshot(stateObj); } catch (e) {}
+function save(){
+  clearTimeout(saveT);
+  saveT = setTimeout(() => {
+    try { localStorage.setItem(STORE, JSON.stringify(stateObj())); } catch (e) {}
+  }, 300);
+}
+function load(fromHot){
+  let s = fromHot || null;
+  if (!s){ try { s = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { s = null; } }
+  if (s){
+    if (s.agree) $("agree").checked = true;
+    FIELDS.forEach(k => { if (s.f && s.f[k] != null) $(k).value = s.f[k]; });
+    rows = (s.rows || []).map(r => newRow(r));
+    guideDone = s.guide || {};
+  }
+  if (!$("countDate").value) $("countDate").value = yearEnd.toISOString().slice(0, 10);
+  if (!rows.length) for (let k = 0; k < 5; k++) rows.push(newRow());
+}
+FIELDS.forEach(k => $(k).addEventListener("input", () => { if ($(k).classList.contains("miss") && $(k).value.trim()) $(k).classList.remove("miss"); calc(); save(); }));
+
+/* ===== עמודי PDF ===== */
+const logo = () => $("logoImg").src;
+const head = sub => `<div class="pr-head"><img src="${logo()}" alt="יער צפון"><div class="meta"><b>${esc(val("bizName"))}</b>${val("bizId") ? ` · ${esc(val("bizId"))}` : ""}<br>${sub}</div></div>`;
+const footL = () => `<span><b>יער צפון</b> · הנהלת חשבונות וראיית חשבון · 04-6762466 · office@yaar.biz</span>`;
+
+function reportPages(sigUrl){
+  const L = last, d = countDate(), pages = [];
+  const sheetLabel = (n, N) => `גיליון ${n} מתוך ${N}`;
+  const sigMini = `<span class="sg">חתימת הסופר/ת: <img src="${sigUrl}" alt=""></span>`;
+  // עמוד סיכום
+  const info = [
+    ["שם העסק", val("bizName")], ["ח.פ / מספר עוסק", val("bizId") || "—"], ["יום המאזן", fD(yearEnd)],
+    ["תאריך הספירה", d ? fD(d) : "—"], ["מקום המלאי", val("countPlace") || "—"], ["אחראי / מפקח", val("supervisor") || "—"],
+    ["שמות הסופרים", val("counters")]
+  ];
+  const cut = [["תעודת משלוח אחרונה — כניסה", val("lastInDN")], ["תעודת משלוח אחרונה — יציאה", val("lastOutDN")], ["חשבונית מכירה אחרונה", val("lastSaleInv")], ["חשבונית ספק אחרונה", val("lastBuyInv")]];
+  const sumRows = TYPES.map(t => `<tr><td>${t.pr}</td><td class="n">${L.by[t.v].n}</td><td class="n">${t.v === "others" ? "לא נכלל" : fIls(L.by[t.v].v)}</td></tr>`).join("");
+  const p1Body = `
+    <h1 class="pr-title">רשימת מלאי ליום ${fD(yearEnd)}</h1>
+    <p class="pr-sub">לפי ספירה בפועל · הוכן באמצעות דף העזר לספירת מלאי של יער צפון</p>
+    <div class="pr-h">פרטי הספירה</div>
+    <div class="pr-info">${info.map((i, k) => `<div class="${k === 6 ? "wide" : ""}"><b>${i[0]}</b>${esc(i[1])}</div>`).join("")}</div>
+    <div class="pr-h">חתך מסמכים</div>
+    <div class="pr-info" style="grid-template-columns:repeat(4,1fr)">${cut.map(i => `<div><b>${i[0]}</b>${esc(i[1] || "—")}</div>`).join("")}${val("notes") ? `<div class="wide"><b>הערות</b>${esc(val("notes")).replace(/\n/g, "<br>")}</div>` : ""}</div>
+    <div class="pr-sum">
+      <div class="main"><b>${fIls(L.total)}</b><span>שווי המלאי</span></div>
+      <div><b>${L.used.length}</b><span>פריטים ברשימה</span></div>
+      <div><b>${fIls(L.badV)}</b><span>מתוכו פגום / מיושן / איטי</span></div>
+    </div>
+    <table class="pr-tbl"><thead><tr><th>סוג</th><th class="n">פריטים</th><th class="n">שווי</th></tr></thead>
+      <tbody>${sumRows}<tr class="tot"><td>סה"כ שווי מלאי</td><td class="n">${L.used.filter(r => r.type !== "others").length}</td><td class="n">${fIls(L.total)}</td></tr></tbody></table>
+    ${L.writeDown > 0.005 ? `<div class="pr-warn">השווי כולל הפחתה של ${fIls(L.writeDown)} לשווי מימוש של פריטים פגומים, מיושנים או במחזור איטי.</div>` : ""}
+    ${L.di.msg && L.di.diff !== 0 ? `<div class="pr-warn">${esc(L.di.msg)}</div>` : ""}
+    ${L.warns.map(w => `<div class="pr-warn">${esc(w)}</div>`).join("")}
+    <div class="pr-h" style="margin-top:6px">הצהרה</div>
+    <div class="pr-decl">${declHtml()}</div>
+    <div class="pr-sign">
+      <div><b>שם החותם</b>${esc(val("signName"))}</div>
+      <div><b>תפקיד</b>${esc(val("signRole") || "—")}</div>
+      <div><b>תאריך</b>${todayStr}</div>
+      <div><b>חתימה</b><img src="${sigUrl}" alt="חתימה"></div>
+    </div>`;
+  // גיליונות הרשימה — מחולקים לפי סוג, עם מספור רציף
+  const CAP = 32; // שורות לעמוד
+  const lines = [];
+  TYPES.forEach(t => {
+    const list = L.used.filter(r => r.type === t.v); if (!list.length) return;
+    lines.push({ k:"sec", t: t.pr });
+    let sub = 0;
+    list.forEach(r => { const v = rowVal(r); sub += v.v; lines.push({ k:"row", r, v, others: t.v === "others" }); });
+    lines.push({ k:"sub", t: t.v === "others" ? `סה"כ ${list.length} פריטים — לא נכללים בשווי` : `סה"כ ${t.pr}`, v: t.v === "others" ? null : sub });
+  });
+  lines.push({ k:"tot" });
+  const chunks = []; let cur = [], used = 0;
+  lines.forEach(l => { const w = l.k === "sec" ? 1.4 : 1; if (used + w > CAP && cur.length){ chunks.push(cur); cur = []; used = 0; } cur.push(l); used += w; });
+  if (cur.length) chunks.push(cur);
+  // בלי כותרת סוג בתחתית עמוד, ובלי עמוד שכולו שורת סיכום
+  for (let i = 0; i < chunks.length - 1; i++){
+    while (chunks[i].length > 1 && chunks[i][chunks[i].length - 1].k === "sec") chunks[i + 1].unshift(chunks[i].pop());
+  }
+  const lc = chunks[chunks.length - 1];
+  if (chunks.length > 1 && !lc.some(l => l.k === "row")){
+    const prev = chunks[chunks.length - 2];
+    for (let k = 0; k < 3 && prev.length > 1; k++) lc.unshift(prev.pop());
+  }
+  const N = chunks.length + 1;
+  let ix = 0;
+  pages.push(`<div class="pr-page">${head(`יום המאזן ${fD(yearEnd)}`)}${p1Body}<div class="pr-foot">${footL()}<span>${sheetLabel(1, N)}</span></div></div>`);
+  chunks.forEach((ch, ci) => {
+    const body = ch.map(l => {
+      if (l.k === "sec") return `<tr class="sec"><td colspan="9">${esc(l.t)}</td></tr>`;
+      if (l.k === "sub") return `<tr class="sub"><td colspan="8">${esc(l.t)}</td><td class="n">${l.v === null ? "" : fIls(l.v)}</td></tr>`;
+      if (l.k === "tot") return `<tr class="tot"><td colspan="8">סה"כ שווי המלאי</td><td class="n">${fIls(L.total)}</td></tr>`;
+      const r = l.r, v = l.v; ix++;
+      const st = r.stat !== "ok" ? STAT.find(s => s.v === r.stat).t : "";
+      return `<tr><td class="n" style="color:#5E6B62">${ix}</td><td>${esc(r.sku)}</td><td>${esc(r.desc)}${r.note ? `<br><span style="font-size:8.3pt;color:#5E6B62">${esc(r.note)}</span>` : ""}</td><td>${esc(r.unit)}</td><td class="n">${fNum(v.q)}</td><td class="n">${v.c ? fIls(v.c) : "—"}</td><td class="st">${st}</td><td class="n">${r.stat !== "ok" && String(r.mkt).trim() !== "" ? fIls(pNum(r.mkt)) : ""}</td><td class="n">${l.others ? "—" : fIls(v.v)}</td></tr>`;
+    }).join("");
+    pages.push(`<div class="pr-page">${head(`רשימת מלאי ליום ${fD(yearEnd)} · ספירה ${d ? fD(d) : ""}`)}
+      <table class="pr-tbl"><thead><tr><th class="n">#</th><th>מק"ט</th><th>תיאור</th><th>יחידה</th><th class="n">כמות</th><th class="n">עלות ליח'</th><th>מצב</th><th class="n">שווי מימוש</th><th class="n">שווי</th></tr></thead><tbody>${body}</tbody></table>
+      <div class="pr-foot"><span>הסופרים: ${esc(val("counters"))}</span>${sigMini}<span>${sheetLabel(ci + 2, N)}</span></div></div>`);
+  });
+  return pages;
+}
+
+function blankPages(n){
+  const d = countDate(), out = [];
+  for (let i = 1; i <= n; i++){
+    out.push(`<div class="pr-page">${head(`גיליון ספירה ${i} מתוך ${n}`)}
+      <h1 class="pr-title" style="font-size:17pt">גיליון ספירת מלאי</h1>
+      <div class="bl-info">
+        <div><b>שם העסק</b>${esc(val("bizName"))}</div>
+        <div><b>תאריך הספירה</b>${d ? fD(d) : ""}</div>
+        <div><b>אזור / מדף</b></div>
+        <div><b>סופר/ת</b></div>
+        <div><b>רושם/ת</b></div>
+        <div><b>שעת התחלה – סיום</b></div>
+      </div>
+      <table class="bl-tbl"><thead><tr><th>#</th><th style="width:80px">מק"ט</th><th>תיאור הפריט</th><th style="width:60px">יחידה</th><th style="width:70px">כמות</th><th style="width:70px">מצב*</th><th style="width:130px">הערות</th></tr></thead>
+      <tbody>${Array.from({ length: 24 }, (_, k) => `<tr><td class="ix">${k + 1}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}</tbody></table>
+      <div class="bl-tips">* מצב: ת = תקין · א = מחזור איטי · פ = פגום · מ = מיושן / פג תוקף · ז = של אחרים (לא שלנו).&nbsp; תיקון — בקו אחד וחתימה לידו, בלי טיפקס. סופרים רק מה שרואים בפועל. אריזה פתוחה — לפי יחידות.</div>
+      <div class="bl-sign"><div>חתימת הסופר/ת</div><div>חתימת הרושם/ת</div><div>חתימת האחראי/ת</div></div>
+      <div class="pr-foot">${footL()}<span>גיליון ${i} מתוך ${n}</span></div></div>`);
+  }
+  return out;
+}
+
+/* ===== PDF ===== */
+const libsReady = () => new Promise((res, rej) => {
+  let n = 0; const t = setInterval(() => {
+    if (window.PDFLib && window.html2canvas){ clearInterval(t); res(); }
+    else if (++n > 150){ clearInterval(t); rej(new Error("libs")); }
+  }, 100);
+});
+function busy(on, txt, frac, title){
+  $("busy").classList.toggle("hidden", !on);
+  if (title) $("busyTitle").textContent = title;
+  if (txt) $("busyTxt").textContent = txt;
+  if (frac != null) $("busyBar").style.width = Math.round(frac * 100) + "%";
+}
+async function buildPdf(pages, meta){
+  await libsReady();
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  const { PDFDocument } = PDFLib;
+  const out = await PDFDocument.create();
+  out.setTitle(meta.title); out.setAuthor(val("signName") || val("bizName")); out.setCreator("יער צפון — www.yaar.biz");
+  const A4 = [595.28, 841.89], host = $("printReport"), y0 = window.scrollY;
+  window.scrollTo(0, 0);
+  try {
+    for (let i = 0; i < pages.length; i++){
+      busy(true, `עמוד ${i + 1} מתוך ${pages.length}`, 0.05 + 0.9 * i / pages.length);
+      host.innerHTML = pages[i];
+      await Promise.all([...host.querySelectorAll("img")].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+      const c = await html2canvas(host.firstElementChild, { scale: 2, backgroundColor: "#ffffff", logging: false, scrollX: 0, scrollY: 0, windowWidth: 1200 });
+      const jpg = await out.embedJpg(c.toDataURL("image/jpeg", 0.9));
+      out.addPage(A4).drawImage(jpg, { x: 0, y: 0, width: A4[0], height: A4[1] });
+    }
+  } finally { host.innerHTML = ""; window.scrollTo(0, y0); }
+  return out.save();
+}
+async function saveFile(blob, name){
+  let dl = null;
+  try { if (window.claude && claude.use) dl = await claude.use("downloads"); } catch (e) { dl = null; }
+  if (dl){
+    try { await dl.save({ filename: name, data: blob }); return "saved"; }
+    catch (e) { if (e && e.code === "declined") return "declined"; if (e && e.code === "rate_limited") return "busy"; if (e && e.code === "host_unavailable") return "host"; }
+  }
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  return "saved";
+}
+function showMsg(html, cls){ $("pdfMsg").innerHTML = html ? `<div class="${cls}">${html}</div>` : ""; }
+const fileName = () => `רשימת מלאי - ${val("bizName").replace(/[\\/:*?"<>|]/g, "")} - ${fD(yearEnd)}.pdf`;
+function validate(){
+  calc();
+  ["bizName","counters","signName"].forEach(id => $(id).classList.toggle("miss", !val(id)));
+  $("sigWrap").classList.toggle("miss", !hasInk);
+  const miss = checks().filter(c => !c[1]).map(c => c[0].replace(/ \(\d+\)$/, ""));
+  if (!val("signName")) miss.push("שם החותם");
+  if (miss.length){
+    showMsg(`כדי להפיק את הקובץ חסר:<ul>${miss.map(m => `<li>${esc(m)}</li>`).join("")}</ul>`, "errbox");
+    $("pdfMsg").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return false;
+  }
+  showMsg(""); return true;
+}
+async function makeReport(){
+  busy(true, "טוען רכיבים…", 0.02, "מכין את רשימת המלאי…");
+  const bytes = await buildPdf(reportPages(sigImage()), { title: `רשימת מלאי ליום ${fD(yearEnd)} — ${val("bizName")}` });
+  busy(false);
+  return bytes;
+}
+async function withButtons(fn){
+  const btns = [$("btnPdf"), $("btnShare"), $("btnBlank")]; btns.forEach(b => b.disabled = true);
+  try { await fn(); }
+  catch (e) { console.error(e); busy(false); showMsg("משהו השתבש בהכנת הקובץ. רעננו את הדף ונסו שוב (הנתונים שמורים). אם זה חוזר — צרו קשר עם המשרד: 04-6762466.", "errbox"); }
+  finally { btns.forEach(b => b.disabled = false); }
+}
+$("btnPdf").addEventListener("click", () => { if (!validate()) return; withButtons(async () => {
+  const bytes = await makeReport();
+  const r = await saveFile(new Blob([bytes], { type: "application/pdf" }), fileName());
+  if (r === "saved") showMsg(`<b>הקובץ מוכן ✓</b> שלחו אותו למשרד במייל ל-office@yaar.biz או בוואטסאפ, ושמרו את גיליונות הספירה המקוריים.`, "okbox");
+  else if (r === "declined") showMsg("ההורדה בוטלה. אפשר ללחוץ שוב על הכפתור.", "errbox");
+  else if (r === "host") showMsg("האפליקציה הזו לא יכולה לשמור קבצים. פתחו את הדף בדפדפן או במחשב.", "errbox");
+  else showMsg("חלון הורדה אחר עדיין פתוח — נסו שוב בעוד רגע.", "errbox");
+}); });
+$("btnShare").addEventListener("click", () => { if (!validate()) return; withButtons(async () => {
+  const bytes = await makeReport();
+  const file = new File([bytes], fileName(), { type: "application/pdf" });
+  const text = `רשימת מלאי ליום ${fD(yearEnd)} — ${val("bizName")}. שווי המלאי: ${fIls0(last.total)}.`;
+  if (navigator.canShare && navigator.canShare({ files: [file] })){
+    try { await navigator.share({ files: [file], title: `רשימת מלאי — ${val("bizName")}`, text }); showMsg("<b>נשלח ✓</b> תודה! נעדכן אם יהיו שאלות.", "okbox"); return; }
+    catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  // אין שיתוף קבצים בדפדפן הזה: שומרים את הקובץ ופותחים מייל מוכן
+  await saveFile(file, fileName());
+  const subj = encodeURIComponent(`רשימת מלאי ליום ${fD(yearEnd)} — ${val("bizName")}`);
+  const body = encodeURIComponent(`שלום,\n\nמצורפת רשימת המלאי ליום ${fD(yearEnd)}.\n${text}\n\nבברכה,\n${val("signName")}`);
+  showMsg(`<b>הקובץ נשמר במחשב ✓</b> הדפדפן הזה לא מאפשר לשתף קבצים ישירות. <a href="mailto:office@yaar.biz?subject=${subj}&body=${body}">פתחו מייל מוכן למשרד</a> וצרפו אליו את הקובץ שהורד.`, "okbox");
+}); });
+$("btnBlank").addEventListener("click", () => withButtons(async () => {
+  const n = Math.min(30, Math.max(1, Math.floor(pNum($("blankN").value)) || 5)); $("blankN").value = n;
+  busy(true, "טוען רכיבים…", 0.02, "מכין גיליונות ספירה…");
+  const bytes = await buildPdf(blankPages(n), { title: "גיליונות ספירת מלאי" });
+  busy(false);
+  const nm = `גיליונות ספירת מלאי${val("bizName") ? " - " + val("bizName").replace(/[\\/:*?"<>|]/g, "") : ""}.pdf`;
+  const r = await saveFile(new Blob([bytes], { type: "application/pdf" }), nm);
+  if (r === "saved") toast(`${n} גיליונות ספירה נשמרו`);
+}));
+
+function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1800); }
+
+load(); renderGuide(); renderRows();
+try { hot && hot.ready && hot.ready(d => { if (d && d.f){ rid = 0; load(d); renderGuide(); renderRows(); } }); } catch (e) {}
+}
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body></html>
