@@ -290,7 +290,7 @@ table.det tr.total td{font-weight:700;border-top:1.5px solid var(--forest)}
       <div class="led"><span>סה״כ ניכויים</span><b id="oDed">—</b></div>
       <div class="led tot"><span>הכנסה חייבת</span><b id="oTaxable">—</b></div>
       <div class="led"><span>מס הכנסה ברוטו</span><b id="oGrossTax">—</b></div>
-      <div class="led"><span>סה״כ זיכויים</span><b id="oCredits">—</b></div>
+      <div class="led"><span>סה״כ זיכויים<small style="font-weight:400;color:var(--muted);font-size:11.5px" id="oCreditsNote"></small></span><b id="oCredits">—</b></div>
       <div class="led mut" id="rSpecialWrap" hidden><span id="rSpecialLbl">מס במסלולים מיוחדים ומס יסף</span><b id="oSpecial">—</b></div>
       <div class="led hl"><span>מס הכנסה</span><b id="oTax">—</b></div>
       <div class="led mut"><span>ע״ח המס — מקדמות, ניכוי במקור</span><b id="oPaid">—</b></div>
@@ -1250,7 +1250,14 @@ function update(){
   txt('oDed', money(deductions) + (rentExemptAmt ? ' + פטור שכ״ד '+money(rentExemptAmt) : ''));
   txt('oTaxable', money(taxableTotal));
   txt('oGrossTax', money(grossLadderTax));
-  txt('oCredits', money(credits));
+  {
+    const unused = Math.max(0, creditsRaw - credits);
+    txt('oCredits', money(creditsRaw));
+    txt('oCreditsNote', unused > 1
+      ? ' · נוצלו ' + money(credits) + ' · נותרו ' + money(unused)
+      : '');
+    $('oCreditsNote').style.color = unused > 1 ? 'var(--rust)' : '';
+  }
   txt('oMargR', 'שולי ' + pct(margTax));
   txt('oNiDed', money(niDeductible));
   $('rSpecialWrap').hidden = !special;
@@ -1508,6 +1515,28 @@ function update(){
         (salary > 0
           ? ' לכן הגדלת הרווח מהעסק מכאן ואילך מוסיפה מס הכנסה בלבד, בלי ביטוח לאומי.'
           : ' הכנסה נוספת מכאן ואילך אינה מגדילה את דמי הביטוח.')+
+        '</div>');
+    }
+  }
+  /* --- זיכויים שלא נוצלו --- */
+  {
+    const unused = Math.max(0, creditsRaw - credits);
+    if(unused > 1){
+      const parts = [];
+      if(cpValue)     parts.push('נקודות זיכוי '+money(cpValue));
+      if(townCredit)  parts.push('יישוב מזכה '+money(townCredit));
+      if(pensCredit)  parts.push('ס׳ 45א '+money(pensCredit));
+      if(lifeCredit)  parts.push('ביטוח חיים '+money(lifeCredit));
+      if(donCredit)   parts.push('תרומות '+money(donCredit));
+      f.push('<div class="flag"><b>זיכויים שלא נוצלו — '+money(unused)+'</b>'+
+        'סך הזיכויים '+money(creditsRaw)+' ('+parts.join(' · ')+') עולה על מס המדרגות '+money(grossLadderTax)+', '+
+        'ולכן נוצלו '+money(credits)+' בלבד. '+
+        '<b>הזיכויים אינם מוחזרים ואינם נשמרים לשנה הבאה</b> — '+
+        (donCarry > 0 ? 'למעט תרומות, שיתרתן נזקפת לשלוש השנים הבאות. ' : '')+
+        'הפקדה או הוצאה נוספת שיוצרת זיכוי לא תחסוך מס בשנה זו.'+
+        (personalTaxable > 0
+          ? ' מנגד, ניתן להוסיף הכנסה חייבת עד לניצול היתרה בלי שייווצר מס.'
+          : '')+
         '</div>');
     }
   }
@@ -2059,7 +2088,7 @@ function okToOverwrite(name, where){
   return confirm('כבר קיים תכנון בשם "'+name+'". לדרוס אותו?');
 }
 
-const BUILD = 'v43';
+const BUILD = 'v44';
 $('buildTag').textContent = ' · ' + BUILD + ' · ' + (API_BASE ? 'פנימי' : 'ציבורי');
 
 /* שמירה מקומית — קיימת בשתי הגרסאות */
