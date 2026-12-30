@@ -289,7 +289,7 @@ table.det tr.total td{font-weight:700;border-top:1.5px solid var(--forest)}
       <div class="led"><span>סה״כ הכנסות</span><b id="oGross">—</b></div>
       <div class="led"><span>סה״כ ניכויים</span><b id="oDed">—</b></div>
       <div class="led tot"><span>הכנסה חייבת</span><b id="oTaxable">—</b></div>
-      <div class="led"><span>מס הכנסה ברוטו</span><b id="oGrossTax">—</b></div>
+      <div class="led"><span>מס הכנסה ברוטו<small style="font-weight:400;color:var(--muted);font-size:11.5px" id="oBreakEven"></small></span><b id="oGrossTax">—</b></div>
       <div class="led"><span>סה״כ זיכויים<small style="font-weight:400;color:var(--muted);font-size:11.5px" id="oCreditsNote"></small></span><b id="oCredits">—</b></div>
       <div class="led mut" id="rSpecialWrap" hidden><span id="rSpecialLbl">מס במסלולים מיוחדים ומס יסף</span><b id="oSpecial">—</b></div>
       <div class="led hl"><span>מס הכנסה</span><b id="oTax">—</b></div>
@@ -791,9 +791,13 @@ function engineWith(id, v){
 const niAtDef = v => engineWith('niDefSel', v);
 /* מריץ את מנוע החישוב עם ערך הפקדה חלופי, בלי לגעת במסך */
 function taxAt(ov){
+  const r = runAt(ov);
+  return r ? r.totalTax : 0;
+}
+function runAt(ov){
   OV=ov; SILENT=true;
   let r; try{ r=update(); } finally { OV=null; SILENT=false; }
-  return r ? r.totalTax : 0;
+  return r;
 }
 /* הסכום המינימלי שממצה את מלוא הטבת המס; מעבר לו כל שקל נוסף אינו מקטין את המס */
 function minDeposit(id, cap){
@@ -1243,13 +1247,42 @@ function update(){
     : (niMargBase <= num('niStep') ? niLowR+heLowR : niHighR+heHighR);
   const margTotal = margTax + niMargR*(1-margTax/100*niDedR);
 
-  if(SILENT) return {totalTax:totalTax, niTotal:niTotal, balAll:balTax+balNi};
+  if(SILENT) return {totalTax:totalTax, niTotal:niTotal, balAll:balTax+balNi,
+                     ladderAfter:ladderAfter, taxableTotal:taxableTotal,
+                     personalTaxable:personalTaxable, creditsRaw:creditsRaw,
+                     grossLadderTax:grossLadderTax};
+
+  /* נקודת איזון: הרווח הגבוה ביותר שבו מס המדרגות עדיין נבלע כולו בזיכויים */
+  const breakEven = (function(){
+    const CAP = 2000000;
+    const at = p => { const r = runAt({profit:p}); return r ? r : null; };
+    const zeroAt = p => { const r = at(p); return r && r.ladderAfter <= 0.5; };
+    if(!zeroAt(0)) return null;                 /* כבר חייב במס גם ברווח אפס */
+    if(zeroAt(CAP)) return null;                /* לא מגיע לחבות בטווח הנבדק */
+    let lo = 0, hi = CAP;
+    for(let i=0;i<60;i++){ const mid=(lo+hi)/2; if(zeroAt(mid)) lo=mid; else hi=mid; }
+    const r = at(lo);
+    return r ? {profit: Math.floor(lo), taxable: r.taxableTotal, credits: r.creditsRaw} : null;
+  })();
 
   /* ================= RENDER ================= */
   txt('oGross', money(personalGross+rent+solar+cap));
   txt('oDed', money(deductions) + (rentExemptAmt ? ' + פטור שכ״ד '+money(rentExemptAmt) : ''));
   txt('oTaxable', money(taxableTotal));
   txt('oGrossTax', money(grossLadderTax));
+  {
+    const e = $('oBreakEven');
+    if(breakEven){
+      txt('oBreakEven', ' · נקודת איזון: רווח ' + money(breakEven.profit) +
+        ' (הכנסה חייבת ' + money(breakEven.taxable) + ')');
+      e.title = 'הרווח הגבוה ביותר שבו מס המדרגות עדיין נבלע כולו בזיכויים (' +
+                money(breakEven.credits) + '). מעבר לו מתחיל חיוב במס.';
+      e.style.color = 'var(--sage-deep)';
+    } else {
+      txt('oBreakEven', grossLadderTax > 0 ? ' · אין נקודת איזון — יש חבות גם ללא רווח' : '');
+      e.style.color = '';
+    }
+  }
   {
     const unused = Math.max(0, creditsRaw - credits);
     txt('oCredits', money(creditsRaw));
@@ -2088,7 +2121,7 @@ function okToOverwrite(name, where){
   return confirm('כבר קיים תכנון בשם "'+name+'". לדרוס אותו?');
 }
 
-const BUILD = 'v44';
+const BUILD = 'v45';
 $('buildTag').textContent = ' · ' + BUILD + ' · ' + (API_BASE ? 'פנימי' : 'ציבורי');
 
 /* שמירה מקומית — קיימת בשתי הגרסאות */
