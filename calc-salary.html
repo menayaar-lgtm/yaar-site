@@ -530,6 +530,10 @@
   tr.sum td{font-weight:800;background:var(--surface2)}
   [hidden]{display:none!important}
 
+  dialog{margin:auto;width:min(520px,94vw);max-height:90vh;border:1px solid var(--border2);border-radius:12px;padding:20px;color:var(--text);font-family:'Heebo',sans-serif}
+  dialog::backdrop{background:rgba(26,46,23,.55)}
+  .kid{display:flex;gap:8px;align-items:center;margin:6px 0}.kid input{width:100px}.kid label{margin:0;gap:6px;font-weight:400}.kid label input{width:16px}
+  #cpOut{background:var(--surface2);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.7;margin-top:10px}
   .actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
   #report{display:none}
   @media print{
@@ -638,6 +642,7 @@
 
 <div class="card"><h2 class="card-title">זיכויים</h2>
 <label>נקודות זיכוי<input type="number" step="0.25" id="pts" value="2.25"></label>
+<p class="actions"><button type="button" id="cpOpen">לא יודעים כמה? חשבו לי</button></p>
 </div>
 
 <details class="card"><summary>פרמטרים (ניתנים לעדכון)</summary>
@@ -835,6 +840,66 @@ window.addEventListener('beforeprint',buildReport);
 $('wa').onclick=()=>{const{r,y}=LAST,who=$('client').value.trim();
  const msg=['סימולציית שכר '+y+(who?' עבור '+who:''),'ברוטו: '+f(r.gross)+' ₪','נטו: '+f(r.net)+' ₪','עלות מעסיק: '+f(r.cost)+' ₪','להמחשה בלבד, אינה תלוש שכר.','יער צפון · 04-6762466'].join('\n');
  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener')};
+</script>
+<dialog id="cp" aria-labelledby="cpT">
+<h2 class="card-title" id="cpT">חישוב נקודות זיכוי</h2>
+<label>מין<select id="cpSex"><option value="m">גבר</option><option value="f">אישה</option></select></label>
+<label class="chk"><input type="checkbox" id="cpRes" checked>תושב/ת ישראל</label>
+<label class="chk"><input type="checkbox" id="cpTeen">גיל 16 עד 18 בשנת המס</label>
+<div class="mut"><b>ילדים</b> — שנת לידה של כל ילד, עד גיל 18</div>
+<div id="cpKids"></div>
+<p class="actions"><button type="button" id="cpAdd">+ הוספת ילד</button></p>
+<label>קצבת הילדים / החזקה<select id="cpMain"><option value="0">לא אצלי (בדרך כלל האב)</option><option value="1">אצלי (בדרך כלל האם)</option></select></label>
+<label class="chk"><input type="checkbox" id="cpSingle">הורה יחיד</label>
+<label class="chk"><input type="checkbox" id="cpAlim">משלם/ת מזונות לבן/בת זוג לשעבר ונשוי/אה מחדש</label>
+<label>שחרור מצה"ל / שירות לאומי (ב־36 החודשים האחרונים)<select id="cpArmy"><option value="0">לא רלוונטי</option><option value="2">שירות מלא</option><option value="1">שירות חלקי</option></select></label>
+<label>תואר (השנה שבה מגיעה הזכאות)<select id="cpDeg"><option value="0">לא רלוונטי</option><option value="1">תואר ראשון / תעודת מקצוע</option><option value="0.5">תואר שני</option></select></label>
+<label>עולה חדש/ה (עלייה מ־2022)<select id="cpOleh"><option value="0">לא רלוונטי</option><option value="1">חודשים 1–12</option><option value="3">חודשים 13–30</option><option value="2">חודשים 31–42</option><option value="1b">חודשים 43–54</option></select></label>
+<label>ימי מילואים כלוחם בשנה הקודמת<input type="number" id="cpMil" min="0" value="0"></label>
+<div id="cpOut" aria-live="polite"></div>
+<p class="actions"><button type="button" id="cpUse">העבר למחשבון</button> <button type="button" id="cpClose">סגירה</button></p>
+<div class="mut">הערכה לפי כללי 2026. ל־2027 טרם אומתו כל הכללים, בפרט נקודות הילדים. לא כולל כל המצבים (למשל עלייה לפני 2022). הזכאות בפועל לפי טופס 101 ואישורים.</div>
+</dialog>
+<script>
+// ---- credit points helper ----
+(()=>{
+const q=i=>document.getElementById(i),year=()=>+q('year').value;
+function addKid(){
+ const d=document.createElement('div');d.className='kid';
+ d.innerHTML=`<input type="number" class="ky" min="${year()-18}" max="${year()}" placeholder="שנת לידה" aria-label="שנת לידה"><label><input type="checkbox" class="kd">ילד עם מוגבלות</label><button type="button" aria-label="הסרת ילד">✕</button>`;
+ d.querySelector('button').onclick=()=>{d.remove();calcPts()};q('cpKids').append(d);
+}
+function kidPts(age,main){
+ if(age<0||age>18)return 0;
+ if(age===0)return 2.5;if(age<=2)return 4.5;if(age===3)return 3.5;if(age<=5)return 2.5;
+ if(age<=17)return main?2:1;return main?.5:0;
+}
+function calcPts(){
+ q('cpT').textContent='חישוב נקודות זיכוי — שנת המס '+year();
+ const L=[],add=(n,v)=>{if(v)L.push([n,v])};
+ if(q('cpRes').checked)add('תושב/ת ישראל',2.25);
+ if(q('cpSex').value==='f')add('אישה',.5);
+ if(q('cpTeen').checked)add('נוער',1);
+ const main=q('cpMain').value==='1';
+ for(const d of q('cpKids').children){const v=d.querySelector('.ky').value;if(!v)continue;const age=year()-v;
+  add('ילד/ה יליד/ת '+Number(v),kidPts(age,main));if(d.querySelector('.kd').checked&&age>=0&&age<=18)add('תוספת מוגבלות',2)}
+ if(q('cpSingle').checked)add('הורה יחיד',1);
+ if(q('cpAlim').checked)add('מזונות',1);
+ add('חייל/ת משוחרר/ת',+q('cpArmy').value);
+ add('תואר',+q('cpDeg').value);
+ add('עולה חדש/ה',parseFloat(q('cpOleh').value));
+ const m=+q('cpMil').value;add('מילואים',m<30?0:m<40?.5:m<50?.75:Math.min(4,1+Math.floor((m-50)/5)*.25));
+ const total=L.reduce((s,x)=>s+x[1],0);
+ q('cpOut').innerHTML=L.map(([n,v])=>n+': '+v).join('<br>')+'<br><b>סה"כ: '+total+' נקודות · '+Math.round(total*(+q('pv').value||0)).toLocaleString('he-IL')+' ₪ בחודש</b>';
+ return total;
+}
+q('cpOpen').onclick=()=>{calcPts();q('cp').showModal()};
+q('cpAdd').onclick=()=>addKid();
+q('cpSex').addEventListener('change',()=>{q('cpMain').value=q('cpSex').value==='f'?'1':'0';calcPts()});
+q('cp').addEventListener('input',calcPts);q('cp').addEventListener('change',calcPts);
+q('cpUse').onclick=()=>{q('pts').value=calcPts();q('cp').close();q('pts').dispatchEvent(new Event('input',{bubbles:true}))};
+q('cpClose').onclick=()=>q('cp').close();
+})();
 </script>
 </body>
 </html>
