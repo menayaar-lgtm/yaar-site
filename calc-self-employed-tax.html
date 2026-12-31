@@ -169,27 +169,57 @@ table.det tr.total td{font-weight:700;border-top:1.5px solid var(--forest)}
 
 .foot{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}
 
-/* ---- print ---- */
+/* ---- print: מדפיס את גיליון ההערכה עצמו, כפי שהוא על המסך ---- */
 .report{display:none}
+.printhead{display:none}
+#notesPrint{display:none}
 @media print{
-  @page{size:A4;margin:11mm}
-  body{background:#fff}
-  .strip,.wrap,.acts{display:none !important}
-  .report{display:block}
-  .report .rh{display:flex;gap:12px;align-items:center;border-bottom:2px solid #22392E;padding-bottom:8px;margin-bottom:10px}
-  .report .rh img{width:48px;height:48px;object-fit:contain}
-  .report h2{margin:0;font-size:17px}
-  .report .rs{font-size:11px;color:#555}
-  .report .k{display:flex;gap:8px;margin-bottom:10px}
-  .report .k div{flex:1;border:1px solid #ccc;border-radius:6px;padding:6px}
-  .report .k span{display:block;font-size:9.5px;color:#666}
-  .report .k b{font-size:14px;font-variant-numeric:tabular-nums}
-  .report table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px}
-  .report td{border-bottom:1px solid #e2e2e2;padding:3.5px 3px}
-  .report td.n{text-align:end;font-variant-numeric:tabular-nums}
-  .report tr.total td{font-weight:700;border-top:1.2px solid #333}
-  .report h4{margin:9px 0 3px;font-size:12.5px}
-  .report .rf{margin-top:10px;font-size:9.5px;color:#555;border-top:1px solid #ccc;padding-top:6px}
+  @page{size:A4 landscape;margin:8mm}
+  html,body{background:#fff !important;}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+
+  /* מוסתר בהדפסה: ניווט, התראות, כפתורים, חלונות והדוח הישן */
+  .strip,.notice,.acts,.report,dialog,#updNotice,#guestNotice,#planCtx,
+  .tap::after,#bMonday,#ctaWa{display:none !important}
+
+  .wrap{display:block !important;max-width:none;margin:0;padding:0;zoom:var(--pz,.78)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  .panel{box-shadow:none;border:1px solid #D8DFD9}
+
+  /* כותרת ההדפסה */
+  .printhead{display:flex;align-items:center;gap:10px;border-bottom:2px solid #22392E;
+    padding-bottom:6px;margin-bottom:8px}
+  .printhead img{width:38px;height:38px;object-fit:contain}
+  .printhead .ph-t{flex:1;min-width:0}
+  .printhead .ph-t b{display:block;font-size:15px;color:#22392E}
+  .printhead .ph-t span{font-size:11.5px;color:#555}
+  .printhead .ph-d{text-align:end;font-size:10.5px;color:#555;line-height:1.5}
+  .printhead .ph-d span{display:block}
+
+  /* שדות הקלט נראים כמו ערכים מודפסים, לא כמו טופס */
+  input,select,textarea{border:none !important;background:transparent !important;
+    box-shadow:none !important;-webkit-appearance:none !important;appearance:none !important;
+    color:#1B2B22 !important;padding-inline:0 !important}
+  input[type=number]{-moz-appearance:textfield}
+  input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .clientbar{border:1px solid #D8DFD9;background:#F6F8F6}
+  .clientbar input:disabled{color:#1B2B22 !important}
+
+  /* ההערות מודפסות במלואן, בלי גלילה */
+  #notes{display:none !important}
+  #notesPrint{display:block;white-space:pre-wrap;font-size:12px;line-height:1.55;
+    border:1px solid #D8DFD9;border-radius:6px;padding:7px;min-height:38px;color:#1B2B22}
+  #notesPrint:empty{display:none}
+
+  /* מונה התווים, טקסטים מרמזים וקיצוצים אינם שייכים לדוח ללקוח */
+  #noteCount{display:none !important}
+  input::placeholder,textarea::placeholder{color:transparent !important}
+  .st{overflow:visible !important;white-space:normal !important;text-overflow:clip !important}
+
+  /* לא לשבור פריטים באמצע */
+  .ln,.led,.flag,.sec,.kpi,.bar,.tile{break-inside:avoid;page-break-inside:avoid}
+  .foot{margin-top:6px}
+  a{text-decoration:none;color:inherit}
 }
 </style>
 </head>
@@ -226,6 +256,15 @@ table.det tr.total td{font-weight:700;border-top:1.5px solid var(--forest)}
 </div>
 
 <div class="wrap">
+
+  <div class="printhead" id="printHead" aria-hidden="true">
+    <img id="logoPrint" alt="">
+    <div class="ph-t">
+      <b id="phTitle">הערכת מס</b>
+      <span id="phClient"></span>
+    </div>
+    <div class="ph-d"><span id="phFirm">יער צפון · רואי חשבון ויועצי מס</span><span id="phDate"></span></div>
+  </div>
 
   <div class="clientbar">
     <span><label>שנת המס</label> <input type="text" id="taxYear" value="2026" class="w48" disabled></span>
@@ -277,6 +316,7 @@ table.det tr.total td{font-weight:700;border-top:1.5px solid var(--forest)}
       </div>
 
       <div class="sec" style="margin-top:14px">הערות<span class="r" id="noteCount"></span></div>
+      <div id="notesPrint"></div>
       <textarea id="notes" rows="3" placeholder="הערות חופשיות לתכנון — הנחות, סיכומים מול הלקוח, מה לבדוק בהמשך…"
         style="width:100%;border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-family:inherit;
                font-size:13.5px;line-height:1.5;resize:vertical;background:var(--card);color:var(--ink)"></textarea>
@@ -1801,7 +1841,6 @@ function update(){
        : 'בתביעה אישית של עצמאי לא מנוכים דמי ביטוח במקור, ולכן התגמול נכלל בבסיס וייגבה בחישוב הסופי לפי השומה.') : '');
 
   LAST={profit,taxableTotal,totalTax,niTotal,balTax,balNi,balAll,net,eff,margTotal,cpTotal,parts,rows,nr};
-  buildReport();
 }
 
 /* ---- report ---- */
@@ -1885,8 +1924,31 @@ $('revApply').addEventListener('click', ()=>{
   update();
   try{ $('dNiPaid').close(); }catch(e){}
 });
-$('bPrint').addEventListener('click', ()=>{ buildReport(); window.print(); });
-$('bPrint2').addEventListener('click', ()=>{ $('dDetail').close(); buildReport(); window.print(); });
+/* ההדפסה מצלמת את גיליון ההערכה עצמו — אותו עיצוב, אותם נתונים */
+function preparePrint(){
+  const y = $('taxYear').value || new Date().getFullYear();
+  const c = ($('cName').value||'').trim(), id = ($('cId').value||'').trim();
+  txt('phTitle', 'הערכת מס לשנת ' + y);
+  txt('phClient', c ? (c + (id ? '  ·  ת.ז. ' + id : '')) : 'הערכה לעצמאי');
+  txt('phDate', 'נערך בתאריך ' + ilDate(new Date()));
+  const lg = $('logoImg'), lp = $('logoPrint');
+  if(lg && lp && lg.src) lp.src = lg.src;
+  txt('notesPrint', ($('notes').value||'').trim());
+  /* התאמה לעמוד אחד כשחסר מעט — בלי להקטין את הטקסט מתחת לסף קריא */
+  (function fit(){
+    const w = document.querySelector('.wrap');
+    if(!w) return;
+    const AVAIL = 733;                       /* A4 לרוחב, שוליים 8 מ״מ, בפיקסלים */
+    const need = w.scrollHeight * 1.06 + 8;  /* מרווח ביטחון על הפרשי גלישה */
+    const z = need > 0 ? Math.max(0.66, Math.min(0.78, AVAIL / need)) : 0.78;
+    document.documentElement.style.setProperty('--pz', z.toFixed(3));
+  })();
+  /* חלונות פתוחים מוסתרים בהדפסה — סוגרים כדי שלא יישאר רקע אפור */
+  document.querySelectorAll('dialog[open]').forEach(d=>{ try{ d.close(); }catch(e){} });
+}
+window.addEventListener('beforeprint', preparePrint);
+$('bPrint').addEventListener('click', ()=>{ preparePrint(); window.print(); });
+$('bPrint2').addEventListener('click', ()=>{ $('dDetail').close(); preparePrint(); window.print(); });
 $('bReset').addEventListener('click', ()=>{ if(confirm('לאפס את כל הנתונים?')) location.reload(); });
 $('bCopy').addEventListener('click', ()=>{
   if(!LAST) return;
@@ -2121,7 +2183,7 @@ function okToOverwrite(name, where){
   return confirm('כבר קיים תכנון בשם "'+name+'". לדרוס אותו?');
 }
 
-const BUILD = 'v45';
+const BUILD = 'v46';
 $('buildTag').textContent = ' · ' + BUILD + ' · ' + (API_BASE ? 'פנימי' : 'ציבורי');
 
 /* שמירה מקומית — קיימת בשתי הגרסאות */
