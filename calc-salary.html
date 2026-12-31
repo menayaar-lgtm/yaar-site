@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מחשבון שכר ברוטו, נטו ועלות מעסיק | יער צפון</title>
+<meta name="description" content="מחשבון שכר חינמי: חישוב לפי ברוטו, נטו או עלות מעסיק, פנסיה וקרן השתלמות, גילום שווי, שווי רכב והטבת מס ליישוב מוטב.">
+<link rel="canonical" href="https://www.yaar.biz/calc-salary.html">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "מחשבון שכר ברוטו, נטו ועלות מעסיק", "url": "https://www.yaar.biz/calc-salary.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "he", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "ILS"}}
+</script>
+<style>
+  :root {
+    /* יער צפון brand palette — light, professional, clean */
+    --bg:        #f5f7f2;
+    --surface:   #ffffff;
+    --surface2:  #f0f3ec;
+    --border:    #dde3d8;
+    --border2:   #c8d1c0;
+
+    /* Primary: forest green */
+    --primary:       #2d5a27;
+    --primary-light: #3d7a35;
+    --primary-dim:   rgba(45,90,39,0.08);
+    --primary-mid:   rgba(45,90,39,0.15);
+
+    /* Accent: warm gold/ochre */
+    --accent:     #8a6e2f;
+    --accent-dim: rgba(138,110,47,0.10);
+
+    --text:      #1a2e17;
+    --text-mid:  #3d5239;
+    --text-dim:  #7a8f74;
+
+    --green-ok:  #2a7a3b;
+    --green-dim: rgba(42,122,59,0.10);
+    --red:       #c0392b;
+    --red-dim:   rgba(192,57,43,0.10);
+
+    /* Period colors */
+    --p0: #2d5a27; --p0-dim: rgba(45,90,39,0.10);
+    --p1: #8a6e2f; --p1-dim: rgba(138,110,47,0.10);
+    --p2: #2a6e8a; --p2-dim: rgba(42,110,138,0.10);
+    --p3: #6e2a8a; --p3-dim: rgba(110,42,138,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Heebo', sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 0 60px;
+  }
+
+  /* ─── Header bar ─── */
+  .site-header {
+    width: 100%;
+    background: var(--primary);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 58px;
+    margin-bottom: 0;
+  }
+
+  .site-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .logo-name {
+    font-size: 17px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+
+  .logo-tagline {
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.2px;
+  }
+
+  .header-right {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .header-right a { color: rgba(255,255,255,0.75); text-decoration: none; }
+  .header-right a:hover { color: #fff; }
+
+  /* ─── Hero strip ─── */
+  .hero {
+    width: 100%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    padding: 36px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(255,255,255,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.9);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: clamp(24px, 4.5vw, 38px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 8px;
+  }
+
+  .hero p {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.72);
+  }
+
+  /* ─── Main content ─── */
+  .container {
+    width: 100%;
+    max-width: 700px;
+    padding: 32px 16px 0;
+  }
+
+  /* ─── Cards ─── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(45,90,39,0.06);
+  }
+
+  .card-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-title::before {
+    content: '';
+    display: block;
+    width: 3px;
+    height: 14px;
+    background: var(--primary);
+    border-radius: 2px;
+  }
+
+  /* ─── Form ─── */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 500px) { .form-grid { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-mid);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+
+  input, select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    direction: rtl;
+  }
+
+  input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-dim);
+  }
+
+  select option { background: #fff; }
+
+  .chip-display {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 14px;
+    color: var(--text-dim);
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+  }
+
+  /* ─── Toggle ─── */
+  .toggle-group {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .toggle-group button {
+    flex: 1;
+    padding: 9px;
+    background: var(--surface2);
+    border: none;
+    color: var(--text-dim);
+    font-family: 'Heebo', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .toggle-group button.active {
+    background: var(--primary-dim);
+    color: var(--primary);
+    font-weight: 700;
+  }
+
+  .toggle-group button:not(:last-child) { border-left: 1px solid var(--border); }
+
+  /* ─── Calc button ─── */
+  .calc-btn {
+    width: 100%;
+    padding: 13px;
+    background: var(--primary);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-family: 'Heebo', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+
+  .calc-btn:hover { background: var(--primary-light); box-shadow: 0 4px 16px rgba(45,90,39,0.25); transform: translateY(-1px); }
+  .calc-btn:active { transform: translateY(0); }
+
+  .error-msg {
+    background: var(--red-dim);
+    border: 1px solid rgba(192,57,43,0.25);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    color: var(--red);
+    display: none;
+    margin-top: 10px;
+  }
+
+  /* ─── Results ─── */
+  .results { display: none; animation: fadeUp 0.35s ease; margin-top: 16px; }
+  .results.show { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Main result */
+  .result-main {
+    background: var(--primary);
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .result-main::before {
+    content: '';
+    position: absolute;
+    top: -30px; left: -30px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .result-label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 8px; }
+  .result-number { font-size: clamp(52px, 10vw, 76px); font-weight: 900; color: #fff; line-height: 1; margin-bottom: 4px; }
+  .result-unit { font-size: 17px; color: rgba(255,255,255,0.65); font-weight: 400; }
+  .result-value { margin-top: 16px; font-size: 20px; font-weight: 700; color: #b8f0a8; }
+  .result-value span { font-size: 12px; font-weight: 400; color: rgba(255,255,255,0.55); display: block; margin-top: 3px; }
+
+  /* Tables */
+  .table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(45,90,39,0.05);
+  }
+
+  .table-header {
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface2);
+  }
+
+  /* Note */
+  .note {
+    background: var(--accent-dim);
+    border: 1px solid rgba(138,110,47,0.2);
+    border-right: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .note strong { color: var(--accent); }
+
+  /* Footer bar */
+  .site-footer {
+    width: 100%;
+    background: var(--primary);
+    padding: 16px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 40px;
+  }
+
+  .site-footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+  .site-footer a:hover { color: #fff; }
+  /* ─── Indexation calculator additions ─── */
+  .skip-link { position:absolute; right:-9999px; top:8px; background:#fff; color:var(--primary); padding:8px 14px; border-radius:6px; font-weight:700; z-index:10; }
+  .skip-link:focus { right:12px; }
+
+  label { text-transform:none; font-size:12px; }
+  .field-hint { font-size:11px; color:var(--text-dim); line-height:1.5; }
+  input.num { direction:ltr; text-align:right; font-variant-numeric:tabular-nums; }
+  .toggle-group button:focus-visible, .calc-btn:focus-visible, .add-rate-btn:focus-visible,
+  .row-remove:focus-visible, .ghost-btn:focus-visible, summary:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+
+  /* Amount rows */
+  .amt-row {
+    display:grid;
+    grid-template-columns: 1.3fr 1.2fr 1.1fr 34px;
+    gap:10px;
+    align-items:end;
+    padding:12px 0;
+    border-top:1px dashed var(--border);
+  }
+  .amt-row:first-child { border-top:none; padding-top:0; }
+  @media (max-width: 560px) {
+    .amt-row { grid-template-columns: 1fr 1fr; }
+    .amt-row .f-label { grid-column: 1 / -1; }
+    .amt-row .row-remove { grid-column: 1 / -1; justify-self:start; width:auto; height:30px; padding:0 12px; font-size:12px; }
+    .amt-row .row-remove::after { content:' הסרה'; font-family:'Heebo',sans-serif; }
+  }
+  .row-remove {
+    height:38px; width:34px;
+    background:var(--red-dim); border:1px solid rgba(192,57,43,0.2); border-radius:7px;
+    color:var(--red); font-size:15px; cursor:pointer;
+  }
+  .row-remove:hover { background:rgba(192,57,43,0.18); }
+  .row-remove[hidden] { display:none; }
+
+  .add-rate-btn {
+    background:none; border:1.5px dashed var(--border2); border-radius:8px; color:var(--text-dim);
+    font-family:'Heebo',sans-serif; font-size:13px; padding:8px 14px; cursor:pointer; width:100%;
+    margin-top:12px; transition:all 0.2s; text-align:right;
+  }
+  .add-rate-btn:hover { border-color:var(--primary); color:var(--primary); }
+
+  .calc-btn[disabled] { opacity:.65; cursor:wait; transform:none; box-shadow:none; }
+
+  .result-number.money { font-size: clamp(30px, 7vw, 50px); direction:ltr; unicode-bidi:isolate; }
+  .result-sub { margin-top:14px; font-size:15px; color:#b8f0a8; font-weight:700; }
+  .result-sub span { display:block; font-size:12px; font-weight:400; color:rgba(255,255,255,0.6); margin-top:3px; }
+
+  .breakdown { display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; margin-bottom:16px; }
+  @media (max-width: 560px) { .breakdown { grid-template-columns: 1fr 1fr; } }
+  .breakdown-item { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px 10px; text-align:center; box-shadow:0 1px 3px rgba(45,90,39,0.05); }
+  .bi-val { font-size:17px; font-weight:700; color:var(--primary); margin-bottom:3px; direction:ltr; unicode-bidi:isolate; }
+  .bi-label { font-size:11px; color:var(--text-dim); }
+
+  .table-scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { padding:10px 12px; text-align:right; font-size:13px; white-space:nowrap; }
+  th { color:var(--text-dim); font-weight:600; background:var(--surface2); font-size:11px; border-bottom:1px solid var(--border); }
+  td { border-top:1px solid var(--border); font-variant-numeric:tabular-nums; }
+  td.n { direction:ltr; text-align:right; }
+  tr.total td { background:var(--primary-dim); color:var(--primary); font-weight:700; }
+  .table-actions { display:flex; gap:8px; margin-right:auto; }
+  .ghost-btn {
+    background:var(--surface); border:1px solid var(--border2); border-radius:6px;
+    padding:4px 10px; font-family:'Heebo',sans-serif; font-size:12px; color:var(--primary); cursor:pointer;
+    letter-spacing:0; text-transform:none; font-weight:600;
+  }
+  .ghost-btn:hover { border-color:var(--primary); }
+
+  /* Per-row detail, modelled on the CBS calculator output */
+  details.detail { background:var(--surface); border:1px solid var(--border); border-radius:12px; margin-bottom:10px; overflow:hidden; }
+  details.detail summary { cursor:pointer; padding:12px 16px; font-weight:700; font-size:14px; color:var(--primary); background:var(--surface2); list-style:none; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  details.detail summary::-webkit-details-marker { display:none; }
+  details.detail summary::after { content:'▾'; color:var(--text-dim); }
+  details.detail[open] summary::after { content:'▴'; }
+  .detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:0; }
+  @media (max-width: 560px) { .detail-grid { grid-template-columns:1fr; } }
+  .detail-col { padding:14px 16px; }
+  .detail-col + .detail-col { border-right:1px solid var(--border); }
+  @media (max-width: 560px) { .detail-col + .detail-col { border-right:none; border-top:1px solid var(--border); } }
+  .detail-col h4 { font-size:12px; color:var(--accent); margin-bottom:8px; font-weight:700; }
+  .kv { display:flex; justify-content:space-between; gap:12px; font-size:13px; padding:3px 0; }
+  .kv span:first-child { color:var(--text-mid); }
+  .kv span:last-child { font-weight:600; direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums; }
+  .detail-foot { border-top:1px solid var(--border); padding:12px 16px; font-size:12.5px; color:var(--text-mid); line-height:1.7; }
+  .detail-foot b { color:var(--text); }
+
+  .warn { background:var(--accent-dim); border:1px solid rgba(138,110,47,0.25); border-radius:8px; padding:10px 14px; font-size:12.5px; color:var(--text-mid); margin-bottom:12px; line-height:1.6; }
+
+  .note p + p { margin-top:6px; }
+  .cta { text-align:center; margin-top:8px; font-size:13px; color:var(--text-mid); }
+  .cta a { color:var(--primary); font-weight:700; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .results, .calc-btn { animation:none !important; transition:none !important; }
+  }
+
+  @media print {
+    .site-header, .hero, .card, .calc-btn, .table-actions, .cta, .skip-link { display:none !important; }
+    body { background:#fff; }
+    .results { display:block !important; }
+    .result-main { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+
+  /* ─── Salary calculator ─── */
+  .container.wide{max-width:1100px}
+  .layout{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:16px;align-items:start}
+  @media(max-width:860px){.layout{grid-template-columns:minmax(0,1fr)}}
+  .card{overflow-x:auto}
+  h2.card-title{margin-bottom:12px}
+  label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:7px 0;font-size:13px;text-transform:none}
+  label input,label select{width:190px;flex:0 0 auto;max-width:60%}
+  input[type=number]{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+  label.chk{justify-content:flex-start}
+  label.chk input[type=checkbox]{width:16px;height:16px;accent-color:var(--primary)}
+  label.chk input[type=file]{width:100%;max-width:100%}
+  .comp{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+  .comp label input{width:120px}
+  .mut{color:var(--text-mid);font-size:12px;line-height:1.55}
+  .warn{color:var(--red)}
+  details summary{cursor:pointer;color:var(--primary);font-weight:700;font-size:13px}
+  button{font-family:'Heebo',sans-serif;font-size:14px;font-weight:700;cursor:pointer;background:var(--primary);color:#fff;border:0;border-radius:10px;padding:9px 16px}
+  button:disabled{opacity:.45;cursor:default}
+  button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--primary);border-radius:12px;padding:20px 10px;margin-bottom:16px;text-align:center;color:rgba(255,255,255,.7);font-size:12px}
+  .kpi b{display:block;color:#fff;font-size:clamp(20px,3.4vw,32px);font-weight:900}
+  table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+  td,th{padding:6px 8px;border-bottom:1px solid var(--border);text-align:right}
+  th{color:var(--primary);font-weight:700}
+  td.n,th.n{text-align:left;direction:ltr;white-space:nowrap}
+  tr.sum td{font-weight:800;background:var(--surface2)}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">דלג לתוכן</a>
+<header class="site-header">
+  <a class="site-logo" href="https://www.yaar.biz" target="_blank">
+    <!-- Tree SVG logo -->
+    <svg class="logo-icon" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="17" cy="17" r="17" fill="rgba(255,255,255,0.12)"/>
+      <!-- trunk -->
+      <rect x="15.5" y="22" width="3" height="6" rx="1" fill="rgba(255,255,255,0.8)"/>
+      <!-- canopy layers -->
+      <polygon points="17,5 25,18 9,18" fill="rgba(255,255,255,0.9)"/>
+      <polygon points="17,10 24,21 10,21" fill="rgba(255,255,255,0.65)"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-name">יער צפון</span>
+      <span class="logo-tagline">כל השירותים הפיננסיים תחת קורת גג אחת</span>
+    </div>
+  </a>
+  <div class="header-right">
+    <a href="tel:046762466">04-6762466</a>
+    <span>·</span>
+    <a href="https://www.yaar.biz" target="_blank">yaar.biz</a>
+  </div>
+</header>
+<div class="hero">
+  <div class="hero-badge">כלי דיגיטלי</div>
+  <h1>מחשבון שכר ברוטו, נטו ועלות מעסיק</h1>
+  <p>הדמיית תלוש שכר: פנסיה, גילום, שווי רכב והטבת מס ליישוב מוטב. מעודכן לשנות המס 2026–2027</p>
+</div>
+<main class="container wide" id="main">
+<div class="layout">
+<div>
+<div class="card"><h2 class="card-title">מה נתון?</h2>
+<label>חישוב לפי<select id="mode"><option value="gross">ברוטו (שכר יסוד)</option><option value="net">נטו רצוי</option><option value="cost">עלות מעסיק</option></select></label>
+<label><span id="amtL">שכר יסוד</span><input type="number" id="amt" value="15000"></label>
+<label>שנת מס<select id="year"><option value="2027">2027</option><option value="2026">2026</option></select></label>
+<div class="mut">בחישוב לפי נטו או עלות המחשבון מוצא את שכר היסוד, והרכיבים הנוספים נשארים קבועים.</div></div>
+
+<div class="card"><h2 class="card-title">אזור ספר (יישוב מוטב)</h2>
+<label>יישוב מגורים<input id="town" list="towns" placeholder="הקלד שם יישוב" autocomplete="off"></label><datalist id="towns"></datalist>
+<label>שיעור זיכוי %<input type="number" id="yr" value="0"></label>
+<label>תקרת הכנסה שנתית<input type="number" id="yc" value="0"></label>
+<div class="mut" id="townInfo">ללא הטבת אזור ספר.</div></div>
+
+<div class="card"><h2 class="card-title">רכיבים נוספים (לחודש)</h2>
+<div class="mut">סמן "לגלם" ליד רכיב שהמעסיק סופג את המס עליו.</div>
+<div class="comp"><label>שעות נוספות<input type="number" id="ot" value="0"></label><label class="chk"><input type="checkbox" id="g_ot" aria-label="לגלם שעות נוספות">לגלם</label></div>
+<div class="comp"><label>בונוס / עמלות<input type="number" id="bonus" value="0"></label><label class="chk"><input type="checkbox" id="g_bonus" aria-label="לגלם בונוס / עמלות">לגלם</label></div>
+<div class="comp"><label>נסיעות<input type="number" id="travel" value="0"></label><label class="chk"><input type="checkbox" id="g_travel" aria-label="לגלם נסיעות">לגלם</label></div>
+<div class="comp"><label>הבראה<input type="number" id="recup" value="0"></label><label class="chk"><input type="checkbox" id="g_recup" aria-label="לגלם הבראה">לגלם</label></div>
+<div class="comp"><label>שווי רכב<input type="number" id="car" value="0"></label><label class="chk"><input type="checkbox" id="g_car" aria-label="לגלם שווי רכב">לגלם</label></div>
+<div class="comp"><label>ארוחות (שווי)<input type="number" id="meals" value="0"></label><label class="chk"><input type="checkbox" id="g_meals" aria-label="לגלם ארוחות (שווי)">לגלם</label></div>
+<div class="comp"><label>טלפון (שווי)<input type="number" id="phone" value="0"></label><label class="chk"><input type="checkbox" id="g_phone" aria-label="לגלם טלפון (שווי)">לגלם</label></div>
+<div class="comp"><label>שווי אחר<input type="number" id="imp" value="0"></label><label class="chk"><input type="checkbox" id="g_imp" aria-label="לגלם שווי אחר">לגלם</label></div>
+<label class="chk"><input type="checkbox" id="g_zk">לגלם זקיפת הפרשות מעל התקרה</label>
+<label>עלויות מעסיק נוספות<input type="number" id="extra" value="0"></label></div>
+
+<div class="card"><h2 class="card-title">בדיקת שווי רכב</h2>
+<label class="chk">קובץ מחירון (CSV)<input type="file" id="csv" accept=".csv,.txt" aria-label="קובץ מחירון"></label>
+<div class="mut" id="csvInfo">טען את "מחירון רכב חדש" מ־<a href="https://data.gov.il/he/datasets/ministry_of_transport/mehir_yevuan" target="_blank" rel="noopener">data.gov.il</a>, או הזן מחיר ידנית. הקובץ נקרא בדפדפן שלך בלבד.</div>
+<label>יצרן<select id="mk" disabled></select></label>
+<label>דגם<select id="md" disabled></select></label>
+<label>שנת דגם<select id="yy" disabled></select></label>
+<label>גימור<select id="tr" disabled></select></label>
+<label>מחיר מחירון ₪<input type="number" id="price" value="0"></label>
+<label>הנעה<select id="fuel"><option value="ice">בנזין / דיזל</option><option value="hyb">היברידי</option><option value="phev">פלאג־אין</option><option value="ev">חשמלי</option></select></label>
+<div id="carOut" class="mut"></div>
+<p><button type="button" id="useCar">העבר לשדה שווי רכב</button></p></div>
+
+<div class="card"><h2 class="card-title">פנסיה</h2>
+<label>בסיס ההפרשה<select id="pmode"><option value="avg">עד השכר הממוצע</option><option value="all">על כל רכיבי השכר</option><option value="cap">תקרה ידנית</option><option value="none">ללא פנסיה</option></select></label>
+<label id="capRow">תקרה ידנית<input type="number" id="cap" value="20000"></label>
+<div id="comps"><div class="mut">רכיבים שנכנסים לבסיס:</div>
+<label class="chk"><input type="checkbox" id="c_base" checked>שכר יסוד</label>
+<label class="chk"><input type="checkbox" id="c_ot">שעות נוספות</label>
+<label class="chk"><input type="checkbox" id="c_bonus">בונוס / עמלות</label>
+<label class="chk"><input type="checkbox" id="c_travel">נסיעות</label>
+<label class="chk"><input type="checkbox" id="c_recup">הבראה</label></div>
+<label>תגמולי עובד %<input type="number" step="0.01" id="pe" value="6"></label>
+<label>תגמולי מעסיק %<input type="number" step="0.01" id="pr" value="6.5"></label>
+<label>פיצויים %<input type="number" step="0.01" id="sv" value="8.33"></label></div>
+
+<div class="card"><h2 class="card-title">קרן השתלמות</h2>
+<label>הפרשה<select id="hmode"><option value="none">ללא</option><option value="cap">עד התקרה (15,712)</option><option value="all">על כל שכר היסוד</option></select></label>
+<label>עובד %<input type="number" step="0.1" id="he" value="2.5"></label>
+<label>מעסיק %<input type="number" step="0.1" id="hr" value="7.5"></label></div>
+
+<div class="card"><h2 class="card-title">זיכויים</h2>
+<label>נקודות זיכוי<input type="number" step="0.25" id="pts" value="2.25"></label>
+</div>
+
+<details class="card"><summary>פרמטרים (ניתנים לעדכון)</summary>
+<label class="chk"><input type="checkbox" id="ext" checked>2027: הוראת השעה בביטוח לאומי מוארכת</label>
+<label>שכר ממוצע (לפנסיה)<input type="number" id="avg" value="13769"></label>
+<label>מדרגה מופחתת ב"ל<input type="number" id="low" value="7703"></label>
+<label>תקרת ב"ל<input type="number" id="max" value="51910"></label>
+<label>שווי נקודת זיכוי<input type="number" id="pv" value="242"></label>
+<label>שיעור שווי רכב %<input type="number" step="0.01" id="crate" value="2.48"></label>
+<label>תקרת מחיר רכב<input type="number" id="ccap" value="596860"></label>
+<label>הפחתה: היברידי<input type="number" id="r_hyb" value="580"></label>
+<label>הפחתה: פלאג־אין<input type="number" id="r_phev" value="1150"></label>
+<label>הפחתה: חשמלי<input type="number" id="r_ev" value="1380"></label></details>
+</div>
+
+<div>
+<div class="kpi"><div>ברוטו כספי<b id="kg"></b></div><div>נטו<b id="kn"></b></div><div>עלות מעסיק<b id="kc"></b></div></div>
+<div id="msg" class="card warn" hidden></div>
+<div class="card"><h2 class="card-title">תלוש דמה – סימולציה</h2><table id="slip"></table><p><button id="copy">העתקה כטקסט</button> <span id="copied" class="mut"></span></p></div>
+<div class="card"><h2 class="card-title" id="cmpT">השוואת בסיסי פנסיה</h2><table id="cmp"></table><div class="mut">ההשוואה מחזיקה קבוע את מה שבחרת (ברוטו, נטו או עלות) ומשנה רק את בסיס הפנסיה.</div></div>
+<div class="note"><strong>חשוב לדעת:</strong> הדמיה כללית בלבד, אינה תלוש שכר, אסמכתה או ייעוץ.<br>
+• השכר הממוצע, מדרגת ותקרת הביטוח הלאומי ל־2027 טרם פורסמו. מוזנים ערכי 2026.<br>
+• הארכת שיעורי 1.04% / 4.51% ל־2027 היא טיוטת צו שטרם אושרה (נכון לסוף 2026).<br>
+• שווי רכב: לרכב שנרשם מ־2010, בשיטה ליניארית. ערכי 2026 (גם ל־2027, עד לפרסום). המחיר הקובע הוא המחיר המתואם לצרכן, ולכן יש להשוות לסימולטור רשות המסים. אופנועים ורכב מלפני 2010 לא מטופלים.<br>
+• רשימת היישובים היא של 2026, ומשמשת גם ל־2027 עד לפרסום לוח העזר החדש.<br>
+• הגילום מוסיף תשלום ברוטו שמכסה מס, ביטוח לאומי, בריאות וניכויי עובד על הרכיב שסומן, כולל על הגילום עצמו. ברכיב כספי הסכום שהוזן מגיע לעובד נטו. בשווי, הנטו נשאר כאילו הרכיב לא קיים.<br>
+• ארוחות וטלפון: מזינים את סכום השווי החייב. עלות הארוחות או הטלפון עצמם מוזנת ב"עלויות מעסיק נוספות".<br>
+• הגילום לא נכנס לבסיס הפנסיה.<br>
+• זקיפת שווי על הפרשות מעסיק עודפות ופטורים מחושבים בקירוב חודשי.<br>
+• לא מטופלים: בעל שליטה, גיל פרישה / מתחת ל־18, תיאום מס, ניכוי 47, תרומות, חישוב מס מצטבר, אובדן כושר עבודה.</div>
+</div>
+</div>
+</main>
+<footer class="site-footer">
+  <strong style="color:rgba(255,255,255,0.8)">יער צפון</strong> &nbsp;·&nbsp; הנהלת חשבונות וראיית חשבון &nbsp;·&nbsp;
+  א.ת. בני יהודה, דרום הגולן &nbsp;·&nbsp;
+  <a href="tel:046762466">04-6762466</a> &nbsp;·&nbsp;
+  <a href="https://www.yaar.biz" target="_blank">yaar.biz</a>
+</footer>
+<script>
+const $=i=>document.getElementById(i),num=i=>Math.max(0,parseFloat($(i).value)||0),on=i=>$(i).checked;
+const f=x=>Math.round(x).toLocaleString('he-IL'),f2=x=>x.toLocaleString('he-IL',{minimumFractionDigits:2,maximumFractionDigits:2});
+const BR=[[7010,.10],[10060,.14],[19000,.20],[25100,.31],[46690,.35],[60130,.47],[1e12,.50]];
+function core(base,pm,G,skip){
+ const amt=k=>skip[k]?0:num(k),c={base,ot:amt('ot'),bonus:amt('bonus'),travel:amt('travel'),recup:amt('recup')};
+ const reg=Object.values(c).reduce((a,b)=>a+b,0),gross=reg+G,car=amt('car'),meals=amt('meals'),phone=amt('phone'),imp=amt('imp');
+ let pb=0;const sel=Object.keys(c).reduce((s,k)=>s+(on('c_'+k)?c[k]:0),0);
+ if(pm==='all')pb=reg;else if(pm==='avg')pb=Math.min(sel,num('avg'));else if(pm==='cap')pb=Math.min(sel,num('cap'));
+ const pe=pb*num('pe')/100,pr=pb*num('pr')/100,sv=pb*num('sv')/100;
+ const hm=$('hmode').value,hb=hm==='none'?0:hm==='cap'?Math.min(base,15712):base,he=hb*num('he')/100,hr=hb*num('hr')/100;
+ const zP=Math.max(0,pr-Math.min(pb,34423)*num('pr')/100),zS=Math.max(0,sv-3798),zH=Math.max(0,hb-15712)*num('hr')/100,zk=zP+zS+zH;
+ const taxable=gross+car+meals+phone+imp+(skip.zk?0:zk);
+ let prev=0,tax0=0,marg=.10;for(const[t,r]of BR){if(taxable>prev){tax0+=(Math.min(taxable,t)-prev)*r;marg=r}prev=t}
+ const pts=num('pts')*num('pv'),pcr=.35*Math.min(pe,.07*9700),ycr=Math.min(taxable,num('yc')/12)*num('yr')/100;
+ const tax=Math.max(0,tax0-pts-pcr-ycr);
+ const extOn=$('year').value==='2026'||on('ext');
+ const lo=Math.min(taxable,num('low')),hi=Math.max(0,Math.min(taxable,num('max'))-num('low'));
+ const niE=lo*(extOn?.0104:.004)+hi*.07,health=lo*.0323+hi*.0517,niR=lo*(extOn?.0451:.0355)+hi*.076;
+ const net=gross-pe-he-niE-health-tax;
+ const cost=gross+pr+sv+hr+niR+num('extra');
+ return{c,G,gross,car,meals,phone,imp,pb,pe,pr,sv,hb,he,hr,zk,taxable,tax0,pts,pcr,ycr,tax,marg,niE,health,niR,net,cost};
+}
+// Gross-up per component: a cash item arrives net in full, a benefit leaves net untouched
+const CASH=['ot','bonus','travel','recup'],GU={ot:'שעות נוספות',bonus:'בונוס',travel:'נסיעות',recup:'הבראה',car:'רכב',meals:'ארוחות',phone:'טלפון',imp:'שווי אחר',zk:'זקיפות'};
+function calc(base,pm){
+ const skip={},plain=core(base,pm,0,{});
+ for(const k in GU)if(on('g_'+k)&&(k==='zk'?plain.zk>0:num(k)>0))skip[k]=true;
+ if(!Object.keys(skip).length)return plain;
+ const target=core(base,pm,0,skip).net+CASH.reduce((s,k)=>s+(skip[k]?num(k):0),0);
+ const names=Object.keys(skip).map(k=>GU[k]).join(', ');
+ if(target-plain.net<.005)return plain;
+ let lo=0,hi=1000;while(core(base,pm,hi,{}).net<target&&hi<1e8)hi*=2;
+ for(let i=0;i<60;i++){const m=(lo+hi)/2;core(base,pm,m,{}).net<target?lo=m:hi=m}
+ return{...core(base,pm,hi,{}),names};
+}
+function solve(pm){
+ const m=$('mode').value,t=num('amt');
+ if(m==='gross')return{r:calc(t,pm)};
+ const key=m==='net'?'net':'cost';let lo=0,hi=2e6;
+ if(calc(0,pm)[key]>t)return{r:calc(0,pm),bad:true};
+ for(let i=0;i<60;i++){const mid=(lo+hi)/2;calc(mid,pm)[key]<t?lo=mid:hi=mid}
+ return{r:calc(hi,pm)};
+}
+const NAMES={base:'שכר יסוד',ot:'שעות נוספות',bonus:'בונוס / עמלות',travel:'נסיעות',recup:'הבראה'};
+let text='';
+const TOWNS={"אבן שמואל":[7,146640],"אדורה":[7,146640],"אדוריים":[7,146640],"אחוזם":[7,146640],"אחיהוד":[7,146640],"איילת השחר":[7,146640],"איתן":[7,146640],"אליאב":[7,146640],"אליפלט":[7,146640],"אלמגור":[7,146640],"אמנון":[7,146640],"אמציה":[7,146640],"אניעם":[7,146640],"אשבול":[7,146640],"אשבל":[7,146640],"אשחר":[7,146640],"אשכולות":[7,146640],"אשל הנשיא":[7,146640],"אשלים":[7,146640],"אשקלון":[7,146640],"אשרת":[7,146640],"בוסתן הגליל":[7,146640],"בטחה":[7,146640],"בית העמק":[7,146640],"בית קמה":[7,146640],"בני דקלים":[7,146640],"ברוש":[7,146640],"ג'ולס":[7,146640],"גבעות בר":[7,146640],"גבעת יואב":[7,146640],"גדות":[7,146640],"גונן":[7,146640],"גילון":[7,146640],"גילת":[7,146640],"גינוסר":[7,146640],"גיתה":[7,146640],"גשור":[7,146640],"דביר":[7,146640],"הר עמשא":[7,146640],"הררית":[7,146640],"חגי":[7,146640],"חד-נס":[7,146640],"חולתה":[7,146640],"חוקוק":[7,146640],"חלוץ":[7,146640],"חלץ":[7,146640],"חצרים":[7,146640],"חרשים":[7,146640],"טל-אל":[7,146640],"טללים":[7,146640],"טנא":[7,146640],"יובלים":[7,146640],"יונדב":[7,146640],"יחיעם":[7,146640],"יסעור":[7,146640],"יעד":[7,146640],"כורזים":[7,146640],"כחל":[7,146640],"כישור":[7,146640],"כליל":[7,146640],"כמון":[7,146640],"כנף":[7,146640],"כפר הנשיא":[7,146640],"כפר יאסיף":[7,146640],"כפר מסריק":[7,146640],"כרכום":[7,146640],"כרמי קטיף":[7,146640],"כרמיאל":[7,146640],"כרמים":[7,146640],"כרמל":[7,146640],"לבון":[7,146640],"להב":[7,146640],"להבות הבשן":[7,146640],"לוחמי הגיטאות":[7,146640],"לוטם":[7,146640],"לפידות":[7,146640],"מבועים":[7,146640],"מדרשת בן גוריון":[7,146640],"מורן":[7,146640],"מחנה טלי":[7,146640],"מחנה יפה":[7,146640],"מחנה יתיר":[7,146640],"מחניים":[7,146640],"מנוף":[7,146640],"מעלה גמלא":[7,146640],"מצפה שלם":[7,146640],"משאבי שדה":[7,146640],"משמר הירדן":[7,146640],"משמר הנגב":[7,146640],"נאות גולן":[7,146640],"נבטים":[7,146640],"נגוהות":[7,146640],"נווה זוהר":[7,146640],"נועם":[7,146640],"נטע":[7,146640],"ניר משה":[7,146640],"ניר עקיבא":[7,146640],"נס עמים":[7,146640],"נתיב השיירה":[7,146640],"סנסנה":[7,146640],"עין גב":[7,146640],"עין גדי":[7,146640],"עין המפרץ":[7,146640],"עיר אובות":[7,146640],"עמיעד":[7,146640],"עמקה":[7,146640],"עצמון שגב":[7,146640],"עשהאל":[7,146640],"פורייה - כפר עבודה":[7,146640],"פורייה - נווה עובד":[7,146640],"פורייה עילית":[7,146640],"פלך":[7,146640],"פעמי תש\"ז":[7,146640],"צביה":[7,146640],"צורית":[7,146640],"קדמת צבי":[7,146640],"קדרים":[7,146640],"קורנית":[7,146640],"קלחים":[7,146640],"קלע":[7,146640],"ראמה":[7,146640],"ראש פינה":[7,146640],"רגבה":[7,146640],"רוח מדבר":[7,146640],"רמות":[7,146640],"רמת טראמפ":[7,146640],"רנן":[7,146640],"רקפת":[7,146640],"רתמים":[7,146640],"שבי דרום":[7,146640],"שבי ציון":[7,146640],"שדה בוקר":[7,146640],"שדה דוד":[7,146640],"שדה צבי":[7,146640],"שובל":[7,146640],"שורשים":[7,146640],"שיזף":[7,146640],"שכניה":[7,146640],"שלווה":[7,146640],"שלווה במדבר":[7,146640],"שמרת":[7,146640],"שני (ליבנה)":[7,146640],"שעל":[7,146640],"שקף":[7,146640],"תאשור":[7,146640],"תדהר":[7,146640],"תובל":[7,146640],"תלם":[7,146640],"תלמי ביל\"ו":[7,146640],"תלמים":[7,146640],"אביגיל":[10,180000],"אמירים":[10,180000],"בירייה":[10,180000],"בית הערבה":[10,180000],"בית חוגלה":[10,180000],"בן עמי":[10,180000],"בני יהודה":[10,180000],"געתון":[10,180000],"גשר הזיו":[10,180000],"חזון":[10,180000],"טפחות":[10,180000],"כברי":[10,180000],"כלנית":[10,180000],"כפר חנניה":[10,180000],"כפר שמאי":[10,180000],"לבנים":[10,180000],"לימן":[10,180000],"מגדל":[10,180000],"מחנה יוכבד":[10,180000],"מעיליא":[10,180000],"מצדות יהודה":[10,180000],"מצובה":[10,180000],"מרחב עם":[10,180000],"סוסיה":[10,180000],"סער":[10,180000],"עברון":[10,180000],"עמוקה":[10,180000],"עתניאל":[10,180000],"פרוד":[10,180000],"קדם ערבה":[10,180000],"קליה":[10,180000],"קצרין":[10,180000],"רביבים":[10,180000],"רביד":[10,180000],"שזור":[10,180000],"שחרות":[10,180000],"שיטים":[10,180000],"שמעה":[10,180000],"שפר":[10,180000],"אבו קורינאת (יישוב)":[12,213240],"אבו תלול":[12,213240],"אבירים":[12,213240],"אבן מנחם":[12,213240],"אבני איתן":[12,213240],"אבנת":[12,213240],"אודם":[12,213240],"אום בטין":[12,213240],"אור הגנוז":[12,213240],"אורטל":[12,213240],"אילון":[12,213240],"אילות":[12,213240],"אל-רום":[12,213240],"אל סייד":[12,213240],"אלומות":[12,213240],"אלי-עד (אליעד)":[12,213240],"אליפז":[12,213240],"אלקוש":[12,213240],"אספר":[12,213240],"אפיק":[12,213240],"אפיקים":[12,213240],"ארגמן":[12,213240],"אשדות יעקב (איחוד)":[12,213240],"אשדות יעקב (מאוחד)":[12,213240],"באר אורה":[12,213240],"באר מילכה":[12,213240],"בוקעאתא":[12,213240],"ביר הדאג'":[12,213240],"בית הלל":[12,213240],"בית זרע":[12,213240],"בית יוסף":[12,213240],"בית שאן":[12,213240],"בר יוחאי":[12,213240],"בתרון":[12,213240],"ג'ש (גוש חלב)":[12,213240],"גורן":[12,213240],"גורנות הגליל":[12,213240],"גרופית":[12,213240],"גשר":[12,213240],"דגניה א'":[12,213240],"דגניה ב'":[12,213240],"דלתון":[12,213240],"דן":[12,213240],"דריג'את":[12,213240],"האון":[12,213240],"הגושרים":[12,213240],"הילה":[12,213240],"חוסן":[12,213240],"חוסנייה":[12,213240],"חמדיה":[12,213240],"חמדת":[12,213240],"חספין":[12,213240],"חצבה":[12,213240],"חצור הגלילית":[12,213240],"טבריה":[12,213240],"טובא-זנגרייה":[12,213240],"טירת צבי":[12,213240],"יהל":[12,213240],"יונתן":[12,213240],"יטבתה":[12,213240],"יסוד המעלה":[12,213240],"יפית":[12,213240],"ירדנה":[12,213240],"ירכא":[12,213240],"כדיתה":[12,213240],"כחלה":[12,213240],"כמאנה":[12,213240],"כמהין":[12,213240],"כנרת (מושבה)":[12,213240],"כנרת (קבוצה)":[12,213240],"כפר בלום":[12,213240],"כפר גלעדי":[12,213240],"כפר חושן":[12,213240],"כפר חרוב":[12,213240],"כפר סאלד":[12,213240],"כפר רופין":[12,213240],"כרם בן זמרה":[12,213240],"לוטן":[12,213240],"מבוא חמה":[12,213240],"מגאר":[12,213240],"מולדה":[12,213240],"מחולה":[12,213240],"מיצר":[12,213240],"מירון":[12,213240],"מכחול":[12,213240],"מנות":[12,213240],"מנחמיה":[12,213240],"מסדה":[12,213240],"מעגן":[12,213240],"מעוז חיים":[12,213240],"מעון":[12,213240],"מעונה":[12,213240],"מרום גולן":[12,213240],"משואה":[12,213240],"משכיות":[12,213240],"נאות הכיכר":[12,213240],"נאות מרדכי":[12,213240],"נאות סמדר":[12,213240],"נוב":[12,213240],"נווה אור":[12,213240],"נווה אטי\"ב":[12,213240],"נווה איתן":[12,213240],"נווה זיו":[12,213240],"נווה חריף":[12,213240],"נחף":[12,213240],"נטור":[12,213240],"ניצנה (קהילת חינוך)":[12,213240],"ניצני סיני":[12,213240],"נמרוד":[12,213240],"נעמ\"ה":[12,213240],"סאסא":[12,213240],"סלמה":[12,213240],"סמר":[12,213240],"ספיר":[12,213240],"עבדון":[12,213240],"עזוז":[12,213240],"עידן":[12,213240],"עין אל-אסד":[12,213240],"עין הנציב":[12,213240],"עין זיוון":[12,213240],"עין חצבה":[12,213240],"עין יהב":[12,213240],"עין יעקב":[12,213240],"עין תמר":[12,213240],"עלמה":[12,213240],"עמיר":[12,213240],"עראבה":[12,213240],"ערב אל נעים":[12,213240],"פארן":[12,213240],"פני חבר":[12,213240],"פסוטה":[12,213240],"פצאל":[12,213240],"פקיעין חדשה":[12,213240],"צבעון":[12,213240],"צופר":[12,213240],"צוקים":[12,213240],"צוריאל":[12,213240],"צפת":[12,213240],"קטורה":[12,213240],"קצר א-סר":[12,213240],"קריית ארבע":[12,213240],"קשת":[12,213240],"ראס אל-עין":[12,213240],"רועי":[12,213240],"רותם":[12,213240],"רחוב":[12,213240],"ריחאנייה":[12,213240],"רמות נפתלי":[12,213240],"רמת מגשימים":[12,213240],"שאר ישוב":[12,213240],"שדה אליהו":[12,213240],"שדה אליעזר":[12,213240],"שדה נחום":[12,213240],"שדה נחמיה":[12,213240],"שדי תרומות":[12,213240],"שדמות מחולה":[12,213240],"שומרייה":[12,213240],"שייח' דנון":[12,213240],"שמיר":[12,213240],"שניר":[12,213240],"שעב":[12,213240],"שער הגולן":[12,213240],"תל קציר":[12,213240],"תל תאומים":[12,213240],"תפרח":[12,213240],"תרבין א-צאנע (יישוב)":[12,213240],"אביבים":[14,219960],"אדמית":[14,219960],"אלוני הבשן":[14,219960],"ברעם":[14,219960],"דוב\"ב":[14,219960],"דישון":[14,219960],"דפנה":[14,219960],"זרעית (כפר רוזנואלד)":[14,219960],"חניתה":[14,219960],"יובל":[14,219960],"יערה":[14,219960],"יפתח":[14,219960],"יראון":[14,219960],"כפר ראש הנקרה":[14,219960],"מטולה":[14,219960],"מלכייה":[14,219960],"מנרה":[14,219960],"מעיין ברוך":[14,219960],"מרגליות":[14,219960],"משגב עם":[14,219960],"מתת":[14,219960],"נטועה":[14,219960],"עראמשה":[14,219960],"שומרה":[14,219960],"שתולה":[14,219960],"בית ג'ן":[14,259920],"חורפיש":[14,259920],"כסרא-סמיע":[14,259920],"מסעדה":[14,259920],"מעלות-תרשיחא":[14,259920],"עין קנייא":[14,259920],"פקיעין (בוקייעה)":[14,259920],"אורים":[14,180000],"בית הגדי":[14,180000],"גבולות":[14,180000],"גבעולים":[14,180000],"זרועה":[14,180000],"מלילות":[14,180000],"מסלול":[14,180000],"מעגלים":[14,180000],"פדויים":[14,180000],"פטיש":[14,180000],"רוחמה":[14,180000],"שיבולים":[14,180000],"שרשרת":[14,180000],"יושיביה":[14,213240],"צאלים":[14,213240],"אבשלום":[20,267840],"אוהד":[20,267840],"אור הנר":[20,267840],"איבים":[20,267840],"ארז":[20,267840],"בארי":[20,267840],"בני נצרים":[20,267840],"ברור חיל":[20,267840],"גבים":[20,267840],"גברעם":[20,267840],"דורות":[20,267840],"דקל":[20,267840],"זיקים":[20,267840],"זמרת":[20,267840],"חולית":[20,267840],"יבול":[20,267840],"יד מרדכי":[20,267840],"יכיני":[20,267840],"ישע":[20,267840],"יתד":[20,267840],"כיסופים":[20,267840],"כפר מימון":[20,267840],"כפר עזה":[20,267840],"כרם שלום":[20,267840],"כרמייה":[20,267840],"מבטחים":[20,267840],"מבקיעים":[20,267840],"מגן":[20,267840],"מפלסים":[20,267840],"נווה":[20,267840],"נחל עוז":[20,267840],"ניר יצחק":[20,267840],"ניר עוז":[20,267840],"ניר עם":[20,267840],"נירים":[20,267840],"נתיב העשרה":[20,267840],"סופה":[20,267840],"סעד":[20,267840],"עין הבשור":[20,267840],"עין השלושה":[20,267840],"עלומים":[20,267840],"עמיעוז":[20,267840],"פרי גן":[20,267840],"צוחר":[20,267840],"רעים":[20,267840],"שדה ניצן":[20,267840],"שדי אברהם":[20,267840],"שדרות":[20,267840],"שובה":[20,267840],"שוקדה":[20,267840],"שלומית":[20,267840],"תושייה":[20,267840],"תלמי אליהו":[20,267840],"תלמי יוסף":[20,267840],"תקומה":[20,267840],"מג'דל שמס":[20,259920],"ע'ג'ר":[20,259920],"קריית שמונה":[20,259920],"שלומי":[20,259920],"חורה":[18,259920],"כסיפה":[18,259920],"לקיה":[18,259920],"מצפה רמון":[18,259920],"ערד":[18,259920],"ערערה-בנגב":[18,259920],"שגב-שלום":[18,259920],"תל שבע":[18,259920],"אופקים":[18,259920],"דימונה":[18,245400],"ירוחם":[18,245400],"אבו סנאן":[12,186000],"בענה":[12,186000],"ג'דיידה-מכר":[12,186000],"דייר אל-אסד":[12,186000],"דייר חנא":[12,186000],"טמרה":[12,186000],"יאנוח-ג'ת":[12,186000],"כאבול":[12,186000],"מג'ד אל-כרום":[12,186000],"מזרעה":[12,186000],"סאג'ור":[12,186000],"סח'נין":[12,186000],"בצת":[12,186600],"נהרייה":[12,226560],"נוף הגליל":[12,226560],"עכו":[12,226560],"נתיבות":[16,226560],"רהט":[16,226560],"מכמנים":[7,146640],"אילת / חבל אילות":[10,268560]};
+$('towns').innerHTML=Object.keys(TOWNS).sort((a,b)=>a.localeCompare(b,'he')).map(n=>`<option value="${n.replace(/"/g,'&quot;')}">`).join('');
+$('town').addEventListener('input',()=>{const t=TOWNS[$('town').value.trim()];$('yr').value=t?t[0]:0;$('yc').value=t?t[1]:0});
+function render(){
+ const m=$('mode').value,pm=$('pmode').value,y=$('year').value;
+ $('amtL').textContent={gross:'שכר יסוד',net:'נטו רצוי',cost:'עלות מעסיק'}[m];
+ $('capRow').hidden=pm!=='cap';$('comps').hidden=pm==='all'||pm==='none';
+ $('ext').parentElement.hidden=y==='2026';
+ const{r,bad}=solve(pm);
+ const tn=$('town').value.trim();$('townInfo').textContent=r.ycr?'זיכוי אזור ספר בחישוב: '+f2(r.ycr)+' ₪ לחודש.':tn&&!TOWNS[tn]?'היישוב לא נמצא ברשימה. אפשר להזין שיעור ותקרה ידנית.':'ללא הטבת אזור ספר בחישוב.';
+ $('kg').textContent=f(r.gross);$('kn').textContent=f(r.net);$('kc').textContent=f(r.cost);
+ const w=[];if(bad)w.push('היעד נמוך מהרכיבים הקבועים שהוזנו, ולכן שכר היסוד הוא 0.');
+ if(r.c.base<6443.85)w.push('שכר היסוד נמוך משכר המינימום למשרה מלאה (6,443.85).');
+ if(r.net<0)w.push('הנטו שלילי.');
+ $('msg').hidden=!w.length;$('msg').textContent=w.join(' ');
+ const rows=[];const head=t=>rows.push([t]),row=(n,v,s)=>rows.push([n,v,s]);
+ head('תשלומים');for(const k in NAMES)if(r.c[k]||k==='base')row(NAMES[k],r.c[k]);if(r.G)row('גילום ('+r.names+')',r.G);row('סה"כ ברוטו כספי',r.gross,1);
+ head('שווי וזקיפות (לצורך מס וב"ל בלבד)');row('שווי רכב',r.car);row('ארוחות',r.meals);row('טלפון',r.phone);row('שווי אחר',r.imp);row('זקיפת הפרשות מעל התקרה',r.zk);row('שכר חייב במס',r.taxable,1);
+ head('מס הכנסה (מדרגה שולית '+Math.round(r.marg*100)+'%)');row('מס לפני זיכויים',r.tax0);row('זיכוי נקודות',-Math.min(r.pts,r.tax0));row('זיכוי הפקדות לפנסיה',-r.pcr);if(r.ycr)row('זיכוי אזור ספר',-r.ycr);row('מס לתשלום',r.tax,1);
+ head('ניכויי עובד');row('מס הכנסה',r.tax);row('ביטוח לאומי',r.niE);row('ביטוח בריאות',r.health);row('פנסיה (בסיס '+f(r.pb)+')',r.pe);row('קרן השתלמות',r.he);row('סה"כ ניכויים',r.tax+r.niE+r.health+r.pe+r.he,1);row('נטו לתשלום',r.net,1);
+ head('עלות מעסיק');row('ברוטו כספי',r.gross);row('תגמולים',r.pr);row('פיצויים',r.sv);row('קרן השתלמות',r.hr);row('ביטוח לאומי מעסיק',r.niR);if(num('extra'))row('עלויות נוספות',num('extra'));row('סה"כ עלות',r.cost,1);
+ $('slip').innerHTML=rows.map(([n,v,s])=>v===undefined?`<tr><th colspan="2">${n}</th></tr>`:`<tr class="${s?'sum':''}"><td>${n}</td><td class="n">${f2(v)}</td></tr>`).join('');
+ text='תלוש דמה - סימולציה בלבד ('+y+')\n'+rows.map(([n,v])=>v===undefined?'\n'+n:n+': '+f2(v)).join('\n');
+ const opts=[['avg','עד השכר הממוצע'],['all','על כל הרכיבים'],['none','ללא פנסיה']];if(pm==='cap')opts.splice(2,0,['cap','תקרה ידנית']);
+ const res=opts.map(([k])=>solve(k).r);
+ const line=(n,g)=>`<tr><td>${n}</td>${res.map(x=>`<td class="n">${f(g(x))}</td>`).join('')}</tr>`;
+ $('cmp').innerHTML=`<tr><th></th>${opts.map(o=>`<th class="n">${o[1]}</th>`).join('')}</tr>`+line('ברוטו',x=>x.gross)+line('בסיס פנסיה',x=>x.pb)+line('נטו',x=>x.net)+line('הפקדות לחיסכון פנסיוני',x=>x.pe+x.pr+x.sv)+line('עלות מעסיק',x=>x.cost);
+}
+$('year').addEventListener('change',()=>{$('ext').checked=true;render()});
+document.addEventListener('input',render);document.addEventListener('change',render);
+$('copy').onclick=()=>navigator.clipboard.writeText(text).then(()=>$('copied').textContent='הועתק',()=>$('copied').textContent='ההעתקה נחסמה בדפדפן');
+addEventListener('DOMContentLoaded',render);
+
+// ---- company car value ----
+let CARS=[];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function splitLine(l,d){const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const x=l[i];if(q){if(x==='"'){if(l[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"'&&c==='')q=true;else if(x===d){o.push(c);c=''}else c+=x}o.push(c);return o}
+function parseCars(txt){
+ const L=txt.replace(/^\uFEFF/,'').split(/\r?\n/),d=[',','|',';','\t'].sort((a,b)=>L[0].split(b).length-L[0].split(a).length)[0],H=splitLine(L[0],d).map(s=>s.trim().toLowerCase());
+ const I=n=>H.indexOf(n),mk=I('tozeret_nm'),md=I('kinuy_mishari'),dg=I('degem_nm'),yr=I('shnat_yitzur'),pr=I('mehir'),im=I('shem_yevuan');
+ if([mk,md,yr,pr].includes(-1))throw new Error('חסרות עמודות בקובץ (tozeret_nm, kinuy_mishari, shnat_yitzur, mehir).');
+ const out=[];for(let i=1;i<L.length;i++){if(!L[i])continue;const c=splitLine(L[i],d),p=parseFloat(String(c[pr]).replace(/,/g,'')),y=+c[yr];
+  if(p>0&&y>=2010)out.push([(c[mk]||'').trim(),(c[md]||'').trim(),y,(c[dg]||'').trim(),p,(c[im]||'').trim()])}
+ return out;
+}
+const uniq=a=>[...new Set(a)];
+function fill(id,vals,labels){const s=$(id);s.disabled=!vals.length;s.innerHTML='<option value="">בחר</option>'+vals.map((v,i)=>`<option value="${esc(v)}">${esc(labels?labels[i]:v)}</option>`).join('')}
+const match=n=>CARS.filter(c=>(n<1||c[0]===$('mk').value)&&(n<2||c[1]===$('md').value)&&(n<3||c[2]==$('yy').value));
+let trims=[];
+function cascade(from){
+ if(from<=0)fill('mk',uniq(CARS.map(c=>c[0])).sort((a,b)=>a.localeCompare(b,'he')));
+ if(from<=1)fill('md',$('mk').value?uniq(match(1).map(c=>c[1])).sort():[]);
+ if(from<=2)fill('yy',$('md').value?uniq(match(2).map(c=>c[2])).sort((a,b)=>b-a):[]);
+ if(from<=3){trims=$('yy').value?match(3).sort((a,b)=>a[4]-b[4]):[];fill('tr',trims.map((c,i)=>i),trims.map(c=>c[3]+' · '+f(c[4])+' ₪'+(c[5]?' · '+c[5]:'')))}
+}
+function carValue(){
+ const p=Math.min(num('price'),num('ccap'));if(!p)return 0;
+ const red=$('fuel').value==='ice'?0:num('r_'+$('fuel').value);
+ return Math.max(0,Math.round((p*num('crate')/100-red)/10)*10);
+}
+function showCar(){const v=carValue();$('carOut').textContent=v?'שווי חודשי: '+f(v)+' ₪'+(num('price')>num('ccap')?' (לפי תקרת המחיר)':''):'';$('useCar').disabled=!v}
+['mk','md','yy'].forEach((id,i)=>$(id).addEventListener('change',()=>{cascade(i+1);$('price').value=0;showCar()}));
+$('tr').addEventListener('change',()=>{const c=trims[+$('tr').value];$('price').value=$('tr').value===''?0:c[4];showCar()});
+document.addEventListener('input',showCar);document.addEventListener('change',showCar);
+$('useCar').onclick=()=>{$('car').value=carValue();render()};
+const db=mode=>new Promise((res,rej)=>{const o=indexedDB.open('slipcars',1);o.onupgradeneeded=()=>o.result.createObjectStore('s');o.onerror=()=>rej();o.onsuccess=()=>res(o.result.transaction('s',mode).objectStore('s'))});
+function loaded(){cascade(0);$('csvInfo').textContent='נטענו '+f(CARS.length)+' רשומות (שנות דגם 2010 ואילך).'}
+$('csv').addEventListener('change',async()=>{const file=$('csv').files[0];if(!file)return;$('csvInfo').textContent='קורא את הקובץ...';
+ try{const buf=await file.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch{t=new TextDecoder('windows-1255').decode(buf)}
+  CARS=parseCars(t);loaded();try{(await db('readwrite')).put(CARS,'cars')}catch{}}
+ catch(e){$('csvInfo').textContent='לא הצלחתי לקרוא את הקובץ. '+e.message}});
+addEventListener('DOMContentLoaded',async()=>{showCar();try{const q=(await db('readonly')).get('cars');q.onsuccess=()=>{if(q.result&&!CARS.length){CARS=q.result;loaded()}}}catch{}});
+</script>
+</body>
+</html>
